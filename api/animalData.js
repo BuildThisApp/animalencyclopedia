@@ -1,11 +1,12 @@
-// api/animalData.js
-import { getAnimalInfo } from './db'; // Hypothetical function to get data from a database
+// api/animalData.js (Vercel serverless function)
+export default function handler(req, res) {
+  const animalData = [
+    { id: 1, name: 'African Elephant', scientific: 'Loxodonta africana', imageUrl: '/api/placeholder/400/320' },
+    { id: 2, name: 'Giraffe', scientific: 'Giraffa camelopardalis', imageUrl: '/api/placeholder/400/320' },
+    { id: 3, name: 'Giant Panda', scientific: 'Ailuropoda melanoleuca', imageUrl: '/api/placeholder/400/320' },
+    { id: 4, name: 'Koala', scientific: 'Phascolarctos cinereus', imageUrl: '/api/placeholder/400/320' },
+    // Add more animals here...
+  ];
 
-export default async function handler(req, res) {
-  try {
-    const data = await getAnimalInfo(); // Querying database or external API
-    res.status(200).json(data); // Send data back as JSON
-  } catch (error) {
-    res.status(500).json({ error: 'Could not fetch animal data' });
-  }
+  res.status(200).json(animalData); // Return the list of animals
 }
