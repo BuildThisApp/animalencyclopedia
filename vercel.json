@@ -5,12 +5,12 @@
       "destination": "/api/animalData.js"
     },
     {
-      "source": "/animals/:category/:animal",
+      "source": "/animals/(.*)/(.*)",
       "destination": "/public/animals.html"
     },
     {
-      "source": "/:path*",
-      "destination": "/public/:path*"
+      "source": "/(.*)",
+      "destination": "/public/index.html"
     }
   ]
 }
