@@ -47,7 +47,7 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
       animalCard.innerHTML = `
         <a href="/animals.html?id=${animal.id}">
           <div class="animal-img" style="background-image: url('${animal.image}')"></div>
-          <div class="animals-info">
+          <div class="animal-info">
             <div class="animal-name">${animal.name}</div>
             <div class="animal-scientific">${animal.scientificName}</div>
             <div class="animal-tags">
