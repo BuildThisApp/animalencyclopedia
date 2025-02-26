@@ -17,7 +17,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal"],
-      image: "https://example.com/giraffe.jpg",
+      image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0ZroZUU6wQCVu1KndtmwIEomPCEpkot9_FX8EfEGFMOaUfRx4NDUi6nDFh0cOSBLvZg141uiDbiGklAZYV6dqL2ztg4WyO3ZzHIToMrg8SE6Gd0MalYppQYJz732h2p-Pip_HXLfcjuk/s1600/RS33503_2017_08_16+giraffe-4+(1).jpg",
       overviewText: "Giraffes are known for their long necks...",
     },
     {
