@@ -47,9 +47,9 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
     animals.forEach((animal) => {
       const animalCard = document.createElement("div");
       animalCard.className = "animal-card";
-      const categoryPath = type === "diet" ? animal.diet : type === "classification" ? animal.classification : animal.tags[0]; // Simplified for now
+      const categoryPath = value.toLowerCase(); // Use the clicked category value
       animalCard.innerHTML = `
-        <a href="/animals/${categoryPath.toLowerCase()}/${animal.name.toLowerCase().replace(/\s+/g, "-")}">
+        <a href="/animals/${categoryPath}/${animal.name.toLowerCase().replace(/\s+/g, "-")}">
           <div class="animal-img" style="background-image: url('${animal.image}')"></div>
           <div class="animal-info">
             <div class="animal-name">${animal.name}</div>
