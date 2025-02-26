@@ -26,55 +26,55 @@
   <div class="container">
     <aside class="sidebar">
       <h3>Diet</h3>
-      <div class="category-item active">
+      <div class="category-item" data-type="diet" data-value="Herbivores">
         <div class="category-icon">🍃</div>
         <span>Herbivores</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="diet" data-value="Carnivores">
         <div class="category-icon">🥩</div>
         <span>Carnivores</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="diet" data-value="Omnivores">
         <div class="category-icon">🍽️</div>
         <span>Omnivores</span>
       </div>
       
       <h3>Classification</h3>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Mammals">
         <div class="category-icon">🐘</div>
         <span>Mammals</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Birds">
         <div class="category-icon">🦜</div>
         <span>Birds</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Reptiles">
         <div class="category-icon">🦎</div>
         <span>Reptiles</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Amphibians">
         <div class="category-icon">🐸</div>
         <span>Amphibians</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Fish">
         <div class="category-icon">🐠</div>
         <span>Fish</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="classification" data-value="Insects">
         <div class="category-icon">🦋</div>
         <span>Insects</span>
       </div>
       
       <h3>Special</h3>
-      <div class="category-item">
+      <div class="category-item" data-type="special" data-value="Endangered">
         <div class="category-icon">⚠️</div>
         <span>Endangered Species</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="special" data-value="Extinct">
         <div class="category-icon">🦖</div>
         <span>Extinct Animals</span>
       </div>
-      <div class="category-item">
+      <div class="category-item" data-type="special" data-value="Mythical">
         <div class="category-icon">🦄</div>
         <span>Mythical Animals</span>
       </div>
@@ -82,7 +82,7 @@
     
     <main class="main-content">
       <div class="content-header">
-        <h2>Animals</h2>
+        <h2 id="categoryTitle">Animals</h2>
       </div>
       
       <div class="animal-grid" id="animalGrid">
@@ -97,37 +97,6 @@
     </svg>
   </div>
 
-  <script>
-    // Fetch the animals data from the API
-    fetch('/api/animalData')
-      .then(response => response.json())
-      .then(animals => {
-        const animalGrid = document.getElementById('animalGrid');
-        
-        // Loop through the animals and create dynamic cards
-        animals.forEach(animal => {
-          const animalCard = document.createElement('div');
-          animalCard.classList.add('animal-card');
-          
-          // Create the link with the animal's name as a query parameter
-          const animalLink = document.createElement('a');
-          animalLink.href = `animal-info.html?name=${animal.name.toLowerCase().replace(/\s+/g, '-')}`;
-          
-          // Add image and info
-          animalLink.innerHTML = `
-            <div class="animal-img" style="background-image: url('${animal.imageUrl}')"></div>
-            <div class="animal-info">
-              <div class="animal-name">${animal.name}</div>
-              <div class="animal-scientific">${animal.scientific}</div>
-            </div>
-          `;
-          
-          // Append to the grid
-          animalCard.appendChild(animalLink);
-          animalGrid.appendChild(animalCard);
-        });
-      })
-      .catch(error => console.error('Error fetching animal data:', error));
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
