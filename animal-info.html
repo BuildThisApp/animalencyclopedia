@@ -24,41 +24,118 @@
   </header>
 
   <div class="animal-container">
+    <!-- Breadcrumbs dynamically updated -->
     <div class="breadcrumbs">
       <a href="/">Home</a> &gt; 
-      <a href="/mammals">Mammals</a> &gt; 
-      <a href="/herbivores">Herbivores</a> &gt; 
-      <span id="animal-name"></span>
+      <a href="/{{animalClassification}}">{{animalClassification}}</a> &gt; 
+      <a href="/{{animalDiet}}">{{animalDiet}}</a> &gt; 
+      <span>{{animalName}}</span>
     </div>
-
+    
+    <!-- Animal Header -->
     <div class="animal-header">
       <div class="animal-title">
-        <h1 id="animal-name"></h1>
-        <div id="scientific-name"></div>
+        <h1>{{animalName}}</h1>
+        <div class="animal-scientific">{{scientificName}}</div>
+        <div class="animal-tags">
+          {{#each tags}}
+          <span class="animal-tag">{{this}}</span>
+          {{/each}}
+        </div>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="edit-btn" onclick="editAnimal('{{id}}')">
+          <svg width="16" height="16" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+          </svg>
+          Edit
+        </button>
+        <button class="bookmark-btn" onclick="bookmarkAnimal('{{id}}')">
+          <svg width="16" height="16" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+          </svg>
+          Bookmark
+        </button>
       </div>
     </div>
-
-    <script>
-      // This script fetches the animal name from the URL query parameters
-      const urlParams = new URLSearchParams(window.location.search);
-      const animalName = urlParams.get('name');
+    
+    <!-- Media Gallery -->
+    <div class="media-gallery">
+      <div class="main-image">
+        <img src="{{mainImage}}" alt="{{animalName}}" />
+      </div>
+      <div class="secondary-image">
+        <img src="{{secondaryImage1}}" alt="Image 1 of {{animalName}}" />
+      </div>
+      <div class="secondary-image">
+        <img src="{{secondaryImage2}}" alt="Image 2 of {{animalName}}" />
+      </div>
+    </div>
+    
+    <!-- Tabs for different content sections -->
+    <div class="content-tabs">
+      <div class="tab active" onclick="switchTab('overview')">Overview</div>
+      <div class="tab" onclick="switchTab('habitat')">Habitat</div>
+      <div class="tab" onclick="switchTab('behavior')">Behavior</div>
+      <div class="tab" onclick="switchTab('gallery')">Gallery</div>
+    </div>
+    
+    <!-- Main Content and Sidebar -->
+    <div class="content-grid">
+      <div class="main-content" id="mainContent">
+        <h2>Overview</h2>
+        <p>{{overviewText}}</p>
+        <h2>Interesting Facts</h2>
+        <div class="fun-facts">
+          {{#each facts}}
+          <div class="fact-card">{{this}}</div>
+          {{/each}}
+        </div>
+        <h2>Multimedia</h2>
+        <div class="media-controls">
+          <button class="media-btn" onclick="playVideo('{{videoUrl}}')">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M8 5v14l11-7z"/>
+            </svg>
+            Play Video
+          </button>
+          <button class="media-btn" onclick="playAudio('{{audioUrl}}')">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/>
+            </svg>
+            Listen Audio
+          </button>
+        </div>
+      </div>
       
-      // Dynamically update the title and content based on the animal name
-      document.title = `${animalName} - Animal Encyclopedia`;
-      document.getElementById('animal-name').textContent = animalName;
-
-      // Fetch or use static data for scientific name and other info
-      const animalData = {
-        "African Elephant": { scientificName: "Loxodonta africana" },
-        "Giraffe": { scientificName: "Giraffa camelopardalis" },
-      };
-      
-      if (animalData[animalName]) {
-        document.getElementById('scientific-name').textContent = animalData[animalName].scientificName;
-      }
-    </script>
+      <div class="sidebar-widget">
+        <div class="widget-title">Quick Facts</div>
+        <ul class="info-list">
+          <li><span class="info-key">Diet:</span><span>{{diet}}</span></li>
+          <li><span class="info-key">Habitat:</span><span>{{habitat}}</span></li>
+          <li><span class="info-key">Lifespan:</span><span>{{lifespan}}</span></li>
+          <li><span class="info-key">Weight:</span><span>{{weight}}</span></li>
+          <li><span class="info-key">Height:</span><span>{{height}}</span></li>
+        </ul>
+        <div class="map-widget">
+          <iframe src="{{mapUrl}}" frameborder="0" style="width: 100%; height: 100%;"></iframe>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Comments Section -->
+    <div class="comments-section">
+      <h3>Comments</h3>
+      {{#each comments}}
+      <div class="comment">
+        <div class="comment-author">{{author}}</div>
+        <p>{{text}}</p>
+      </div>
+      {{/each}}
+    </div>
   </div>
-
+  
   <script src="script.js"></script>
 </body>
 </html>
