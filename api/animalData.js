@@ -7,7 +7,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal"],
-      image: "https://example.com/elephant.jpg",
+      image: "https://i.natgeofe.com/n/cdf98bdd-e48d-420e-9a95-2542e7717e33/african-elephant_02.JPG?w=374&h=249",
       overviewText: "The African Elephant is the largest land animal on Earth...",
     },
     {
