@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animal Encyclopedia</title>
+  <title>Animal Encyclopedia - Browse Animals</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,6 +16,11 @@
     </div>
     <div class="search-bar">
       <input type="text" placeholder="Search animals..." />
+      <button class="search-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+        </svg>
+      </button>
     </div>
     <div class="user-actions">
       <button class="login-btn">Log in</button>
@@ -82,24 +87,97 @@
     
     <main class="main-content">
       <div class="content-header">
-        <h2 id="animalName"></h2>
-        <div class="animal-scientific" id="scientificName"></div>
-        <div class="animal-tags" id="animalTags"></div>
+        <h2 id="categoryTitle">Browse Animals</h2>
+        <div class="filter-controls">
+          <div class="filter-dropdown">
+            <select id="sortOrder">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="popularity">Popularity</option>
+            </select>
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M3,11H11V3H3M3,21H11V13H3M13,21H21V13H13M13,3V11H21V3" />
+              </svg>
+            </button>
+            <button class="view-btn" data-view="list">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M3,4H21V8H3V4M3,10H21V14H3V10M3,16H21V20H3V16Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
       
-      <div class="animal-details">
-        <div class="animal-image">
-          <img id="mainImage" alt="Animal" />
+      <div class="active-filters" id="activeFilters">
+        <!-- Active filters will be displayed here -->
+        <!-- Example: <div class="filter-tag">Mammals <span class="remove-filter">×</span></div> -->
+      </div>
+      
+      <div class="animal-grid" id="animalGrid">
+        <!-- Animal cards will be dynamically added here -->
+        <!-- Example card structure: -->
+        <div class="animal-card">
+          <div class="animal-card-image">
+            <img src="/api/placeholder/300/200" alt="Lion">
+          </div>
+          <div class="animal-card-content">
+            <h3>Lion</h3>
+            <div class="animal-card-tags">
+              <span class="tag">Mammal</span>
+              <span class="tag">Carnivore</span>
+            </div>
+            <p class="animal-card-description">The lion is a large cat of the genus Panthera...</p>
+          </div>
         </div>
-        <div class="animal-info">
-          <h3>Overview</h3>
-          <p id="overviewText"></p>
-          <h3>Quick Facts</h3>
-          <ul id="quickFacts">
-            <li><span class="info-key">Diet:</span> <span id="diet"></span></li>
-            <li><span class="info-key">Classification:</span> <span id="classification"></span></li>
-          </ul>
+        
+        <div class="animal-card">
+          <div class="animal-card-image">
+            <img src="/api/placeholder/300/200" alt="Elephant">
+          </div>
+          <div class="animal-card-content">
+            <h3>Elephant</h3>
+            <div class="animal-card-tags">
+              <span class="tag">Mammal</span>
+              <span class="tag">Herbivore</span>
+            </div>
+            <p class="animal-card-description">Elephants are the largest existing land animals...</p>
+          </div>
         </div>
+        
+        <div class="animal-card">
+          <div class="animal-card-image">
+            <img src="/api/placeholder/300/200" alt="Eagle">
+          </div>
+          <div class="animal-card-content">
+            <h3>Eagle</h3>
+            <div class="animal-card-tags">
+              <span class="tag">Bird</span>
+              <span class="tag">Carnivore</span>
+            </div>
+            <p class="animal-card-description">Eagles are large, powerfully built birds of prey...</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="pagination">
+        <button class="pagination-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
+          </svg>
+        </button>
+        <button class="pagination-btn active">1</button>
+        <button class="pagination-btn">2</button>
+        <button class="pagination-btn">3</button>
+        <span class="pagination-ellipsis">...</span>
+        <button class="pagination-btn">10</button>
+        <button class="pagination-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
+          </svg>
+        </button>
       </div>
     </main>
   </div>
