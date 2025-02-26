@@ -78,23 +78,116 @@ async function fetchAnimalDetails() {
     const response = await fetch(`/api/animalData?id=${animalId}`);
     const animal = await response.json();
 
-    if (!animal.name) {
-      throw new Error("Animal not found");
-    }
+    if (!animal.name) throw new Error("Animal not found");
 
+    // Update document title
     document.title = `${animal.name} - Animal Encyclopedia`;
-    document.getElementById("animalName").textContent = animal.name;
-    document.getElementById("scientificName").textContent = animal.scientificName;
-    document.getElementById("animalTags").innerHTML = animal.tags
-      .map((tag) => `<span class="animal-tag">${tag}</span>`)
+
+    // Breadcrumb
+    document.querySelector(".breadcrumb").innerHTML = `
+      <a href="index.html">Home</a> > 
+      <a href="index.html?classification=${animal.classification}">${animal.classification}s</a> > 
+      <span>${animal.name}</span>
+    `;
+
+    // Animal Header
+    document.querySelector(".animal-header h1").textContent = animal.name;
+    document.querySelector(".scientific-name").textContent = animal.scientificName;
+    document.querySelector(".animal-tags").innerHTML = animal.tags
+      .map((tag) => `<span class="tag">${tag}</span>`)
       .join("");
-    document.getElementById("mainImage").src = animal.image;
-    document.getElementById("mainImage").alt = animal.name;
-    document.getElementById("overviewText").textContent = animal.overviewText;
-    document.getElementById("diet").textContent = animal.diet;
-    document.getElementById("classification").textContent = animal.classification;
+    const statusSpan = document.querySelector(".conservation-status .status");
+    statusSpan.textContent = animal.conservationStatus;
+    statusSpan.className = `status ${animal.conservationStatus.toLowerCase()}`;
+
+    // Gallery
+    document.querySelector(".main-image img").src = animal.image;
+    document.querySelector(".main-image img").alt = animal.name;
+    const thumbnails = document.querySelector(".thumbnail-gallery");
+    thumbnails.innerHTML = animal.images
+      .map((img, index) => `
+        <div class="thumbnail ${index === 0 ? "active" : ""}">
+          <img src="${img}" alt="${animal.name}">
+        </div>
+      `)
+      .join("");
+
+    // Thumbnail interactivity
+    document.querySelectorAll(".thumbnail").forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        document.querySelectorAll(".thumbnail").forEach((t) => t.classList.remove("active"));
+        thumb.classList.add("active");
+        document.querySelector(".main-image img").src = thumb.querySelector("img").src;
+      });
+    });
+
+    // Quick Facts
+    document.querySelector(".facts-grid").innerHTML = `
+      <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
+      <div class="fact-item"><div class="fact-icon">🍽️</div><div class="fact-label">Diet</div><div class="fact-value">${animal.diet}</div></div>
+      <div class="fact-item"><div class="fact-icon">⏱️</div><div class="fact-label">Lifespan</div><div class="fact-value">${animal.lifespan}</div></div>
+      <div class="fact-item"><div class="fact-icon">📏</div><div class="fact-label">Size</div><div class="fact-value">${animal.size}</div></div>
+      <div class="fact-item"><div class="fact-icon">⚖️</div><div class="fact-label">Weight</div><div class="fact-value">${animal.weight}</div></div>
+      <div class="fact-item"><div class="fact-icon">🌐</div><div class="fact-label">Distribution</div><div class="fact-value">${animal.distribution}</div></div>
+    `;
+
+    // Overview
+    document.querySelector(".info-section:nth-child(2) .info-content").innerHTML = `<p>${animal.overviewText}</p>`;
+
+    // Physical Characteristics
+    document.querySelector(".info-section:nth-child(3) .info-content").innerHTML = `<p>${animal.physicalCharacteristics}</p>`;
+
+    // Behavior
+    document.querySelector(".info-section:nth-child(4) .info-content").innerHTML = `<p>${animal.behavior}</p>`;
+
+    // Habitat & Distribution
+    document.querySelector(".habitat-section .info-content").innerHTML = `<p>${animal.distribution}</p>`;
+    // Note: Add a map image to the data if you want to populate the map dynamically
+
+    // Diet & Feeding
+    document.querySelector(".info-section:nth-child(6) .info-content").innerHTML = `<p>${animal.dietDetails}</p>`;
+
+    // Reproduction
+    document.querySelector(".info-section:nth-child(7) .info-content").innerHTML = `<p>${animal.reproduction}</p>`;
+
+    // Conservation Status
+    const statusMap = {
+      "Least Concern": 0,
+      "Near Threatened": 1,
+      "Vulnerable": 2,
+      "Endangered": 3,
+      "Critically Endangered": 4,
+      "Extinct in Wild": 5,
+      "Extinct": 6
+    };
+    const statusIndex = statusMap[animal.conservationStatus] || 2;
+    const position = (statusIndex / 6) * 100;
+    document.querySelector(".current-status").style.marginLeft = `${position}%`;
+
+    // Fun Facts
+    document.querySelector(".fun-facts").innerHTML = animal.funFacts
+      .map((fact) => `<li>${fact}</li>`)
+      .join("");
+
+    // Related Animals
+    document.querySelector(".related-animals").innerHTML = animal.relatedAnimals
+      .map(
+        (rel) => `
+          <div class="related-animal-card">
+            <img src="${rel.image}" alt="${rel.name}">
+            <div class="related-name">${rel.name}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    // References
+    document.querySelector(".references").innerHTML = animal.references
+      .map((ref) => `<li>${ref}</li>`)
+      .join("");
+
   } catch (error) {
     console.error("Error fetching animal details:", error);
-    document.querySelector(".main-content").innerHTML = "<p>Animal not found.</p>";
+    document.querySelector(".main-content").innerHTML = "<p>Animal not found or server error. Please try again later.</p>";
   }
 }
