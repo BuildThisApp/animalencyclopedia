@@ -481,13 +481,6 @@ header {
   text-decoration: underline;
 }
 
-/* Responsive adjustments */
-@media (max-width: 1000px) {
-  .info-with-visual {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Hamburger menu */
 .hamburger-menu {
   display: none; /* Hidden by default on larger screens */
