@@ -230,21 +230,301 @@ header {
   cursor: pointer;
 }
 
-/* Optional dark theme styles */
+/* New styles for animal-info.html */
+.breadcrumb {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.breadcrumb a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.animal-header h1 {
+  font-size: 28px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.scientific-name {
+  font-style: italic;
+  color: #7f8c8d;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.conservation-status {
+  margin-top: 15px;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.least-concern { background-color: #2ecc71; color: #fff; }
+.near-threatened { background-color: #27ae60; color: #fff; }
+.vulnerable { background-color: #ffc107; color: #000; }
+.endangered { background-color: #e67e22; color: #fff; }
+.critically-endangered { background-color: #c0392b; color: #fff; }
+.extinct-in-wild { background-color: #8e44ad; color: #fff; }
+.extinct { background-color: #2c3e50; color: #fff; }
+
+.animal-gallery {
+  margin-bottom: 30px;
+}
+
+.main-image {
+  margin-bottom: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.thumbnail-gallery {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.thumbnail {
+  flex: 0 0 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.thumbnail:hover, .thumbnail.active {
+  opacity: 1;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.info-section {
+  margin-bottom: 30px;
+}
+
+.info-section h2 {
+  font-size: 22px;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #3498db;
+}
+
+.info-content {
+  line-height: 1.6;
+}
+
+.info-content p {
+  margin-bottom: 15px;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.fact-item {
+  padding: 15px;
+  background-color: #f0f7ff;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.fact-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.fact-label {
+  font-weight: bold;
+  color: #2980b9;
+  margin-bottom: 5px;
+}
+
+.info-with-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.map-container {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.conservation-meter {
+  margin: 20px 0;
+}
+
+.status-levels {
+  display: flex;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.status-level {
+  flex: 1;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.status-level[data-status="lc"] { background-color: #2ecc71; }
+.status-level[data-status="nt"] { background-color: #27ae60; }
+.status-level[data-status="vu"] { background-color: #f39c12; }
+.status-level[data-status="en"] { background-color: #e67e22; }
+.status-level[data-status="cr"] { background-color: #c0392b; }
+.status-level[data-status="ew"] { background-color: #8e44ad; }
+.status-level[data-status="ex"] { background-color: #2c3e50; }
+
+.current-status {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 15px solid #333;
+  margin-left: 0;
+}
+
+.fun-facts {
+  list-style-position: inside;
+  padding-left: 15px;
+}
+
+.fun-facts li {
+  margin-bottom: 10px;
+}
+
+.related-animals {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.related-animal-card {
+  flex: 0 0 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.related-animal-card:hover {
+  transform: translateY(-5px);
+}
+
+.related-animal-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.related-name {
+  padding: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.references {
+  list-style-type: none;
+}
+
+.references li {
+  margin-bottom: 10px;
+}
+
+.references a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.references a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .info-with-visual {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 80px 15px 15px;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .search-bar {
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark theme styles */
 body.dark-theme {
   background-color: #333;
   color: #f8f9fa;
 }
 
-body.dark-theme header {
+body.dark-theme header,
+body.dark-theme .sidebar,
+body.dark-theme .animal-card,
+body.dark-theme .fact-item {
   background-color: #444;
 }
 
-body.dark-theme .sidebar {
-  background-color: #444;
-}
-
-body.dark-theme .animal-card {
-  background-color: #555;
+body.dark-theme .info-section h2 {
   color: #f8f9fa;
 }
