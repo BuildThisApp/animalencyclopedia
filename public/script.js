@@ -1,6 +1,24 @@
+// script.js
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("DOMContentLoaded fired");
-  fetchAnimalDetails();
+  console.log("DOMContentLoaded fired for:", window.location.pathname);
+  if (window.location.pathname.includes("animal-info.html")) {
+    fetchAnimalDetails();
+  } else {
+    fetchAnimals();
+
+    const categoryItems = document.querySelectorAll(".category-item");
+    categoryItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        categoryItems.forEach((i) => i.classList.remove("active"));
+        item.classList.add("active");
+
+        const type = item.getAttribute("data-type");
+        const value = item.getAttribute("data-value");
+        const title = item.querySelector("span").textContent;
+        fetchAnimals(type, value, title);
+      });
+    });
+  }
 
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
@@ -9,6 +27,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 }, { once: true });
+
+async function fetchAnimals(type = "", value = "", title = "All Animals") {
+  console.log("Fetching animals with type:", type, "value:", value);
+  try {
+    let url = "/api/animalData";
+    if (type && value) {
+      const param = type === "diet" ? "diet" : type === "classification" ? "classification" : "special";
+      url += `?${param}=${encodeURIComponent(value)}`;
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+    const animals = await response.json();
+    console.log("Animals received:", animals);
+
+    const animalGrid = document.getElementById("animalGrid");
+    const categoryTitle = document.getElementById("categoryTitle");
+
+    if (!animalGrid || !categoryTitle) throw new Error("DOM elements not found");
+
+    categoryTitle.textContent = title;
+    animalGrid.innerHTML = "";
+
+    if (animals.length === 0) {
+      animalGrid.innerHTML = "<p>No animals found in this category.</p>";
+      return;
+    }
+
+    animals.forEach((animal) => {
+      const animalCard = document.createElement("div");
+      animalCard.className = "animal-card";
+      animalCard.innerHTML = `
+        <a href="/animal-info.html?id=${animal.id}">
+          <div class="animal-img" style="background-image: url('${animal.image}')"></div>
+          <div class="animal-info">
+            <div class="animal-name">${animal.name}</div>
+            <div class="animal-scientific">${animal.scientificName}</div>
+            <div class="animal-tags">
+              ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
+            </div>
+          </div>
+        </a>
+      `;
+      animalGrid.appendChild(animalCard);
+    });
+    console.log("Animal grid updated");
+  } catch (error) {
+    console.error("Error fetching animals:", error);
+    document.querySelector(".main-content").innerHTML = "<p>Failed to load animals. Please try again later.</p>";
+  }
+}
 
 async function fetchAnimalDetails() {
   console.log("Starting fetchAnimalDetails");
@@ -57,10 +126,6 @@ async function fetchAnimalDetails() {
       statusSpan.textContent = animal.conservationStatus;
       statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
     }
-
-    // Stop here to test basic rendering
-    console.log("Basic DOM update complete");
-    return; // Comment this out after confirming basic render works
 
     const mainImage = document.querySelector(".main-image img");
     if (mainImage) {
