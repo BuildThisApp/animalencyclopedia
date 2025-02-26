@@ -22,84 +22,111 @@
       <button class="signup-btn">Sign up</button>
     </div>
   </header>
-  
+
   <div class="container">
-    <aside class="sidebar">
-      <h3>Diet</h3>
-      <div class="category-item" data-type="diet" data-value="Herbivore">
-        <div class="category-icon">🍃</div>
-        <span>Herbivores</span>
-      </div>
-      <div class="category-item" data-type="diet" data-value="Carnivore">
-        <div class="category-icon">🥩</div>
-        <span>Carnivores</span>
-      </div>
-      <div class="category-item" data-type="diet" data-value="Omnivore">
-        <div class="category-icon">🍽️</div>
-        <span>Omnivores</span>
-      </div>
-      
-      <h3>Classification</h3>
-      <div class="category-item" data-type="classification" data-value="Mammal">
-        <div class="category-icon">🐘</div>
-        <span>Mammals</span>
-      </div>
-      <div class="category-item" data-type="classification" data-value="Bird">
-        <div class="category-icon">🦜</div>
-        <span>Birds</span>
-      </div>
-      <div class="category-item" data-type="classification" data-value="Reptile">
-        <div class="category-icon">🦎</div>
-        <span>Reptiles</span>
-      </div>
-      <div class="category-item" data-type="classification" data-value="Amphibian">
-        <div class="category-icon">🐸</div>
-        <span>Amphibians</span>
-      </div>
-      <div class="category-item" data-type="classification" data-value="Fish">
-        <div class="category-icon">🐠</div>
-        <span>Fish</span>
-      </div>
-      <div class="category-item" data-type="classification" data-value="Insect">
-        <div class="category-icon">🦋</div>
-        <span>Insects</span>
-      </div>
-      
-      <h3>Special</h3>
-      <div class="category-item" data-type="special" data-value="Endangered">
-        <div class="category-icon">⚠️</div>
-        <span>Endangered Species</span>
-      </div>
-      <div class="category-item" data-type="special" data-value="Extinct">
-        <div class="category-icon">🦖</div>
-        <span>Extinct Animals</span>
-      </div>
-      <div class="category-item" data-type="special" data-value="Mythical">
-        <div class="category-icon">🦄</div>
-        <span>Mythical Animals</span>
-      </div>
-    </aside>
-    
     <main class="main-content">
-      <div class="content-header">
-        <h2 id="animalName"></h2>
-        <div class="animal-scientific" id="scientificName"></div>
-        <div class="animal-tags" id="animalTags"></div>
+      <!-- Breadcrumb navigation -->
+      <div class="breadcrumb"></div>
+      
+      <!-- Animal header section -->
+      <div class="animal-header">
+        <h1></h1>
+        <div class="scientific-name"></div>
+        <div class="animal-tags"></div>
+        <div class="conservation-status">
+          <span class="status"></span>
+        </div>
       </div>
       
-      <div class="animal-details">
-        <div class="animal-image">
-          <img id="mainImage" alt="Animal" />
+      <!-- Gallery section -->
+      <div class="animal-gallery">
+        <div class="main-image">
+          <img src="" alt="">
         </div>
-        <div class="animal-info">
-          <h3>Overview</h3>
-          <p id="overviewText"></p>
-          <h3>Quick Facts</h3>
-          <ul id="quickFacts">
-            <li><span class="info-key">Diet:</span> <span id="diet"></span></li>
-            <li><span class="info-key">Classification:</span> <span id="classification"></span></li>
-          </ul>
+        <div class="thumbnail-gallery"></div>
+      </div>
+      
+      <!-- Quick facts section -->
+      <div class="info-section quick-facts">
+        <h2>Quick Facts</h2>
+        <div class="facts-grid"></div>
+      </div>
+      
+      <!-- Overview section -->
+      <div class="info-section">
+        <h2>Overview</h2>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Physical Characteristics section -->
+      <div class="info-section">
+        <h2>Physical Characteristics</h2>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Behavior section -->
+      <div class="info-section">
+        <h2>Behavior</h2>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Habitat section with map -->
+      <div class="info-section habitat-section">
+        <h2>Habitat & Distribution</h2>
+        <div class="info-with-visual">
+          <div class="info-content"></div>
+          <div class="map-container">
+            <img src="/api/placeholder/400/300" alt="Distribution Map">
+          </div>
         </div>
+      </div>
+      
+      <!-- Diet section -->
+      <div class="info-section">
+        <h2>Diet & Feeding</h2>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Reproduction section -->
+      <div class="info-section">
+        <h2>Reproduction & Life Cycle</h2>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Conservation section -->
+      <div class="info-section">
+        <h2>Conservation Status</h2>
+        <div class="conservation-meter">
+          <div class="status-levels">
+            <div class="status-level" data-status="lc">Least Concern</div>
+            <div class="status-level" data-status="nt">Near Threatened</div>
+            <div class="status-level" data-status="vu">Vulnerable</div>
+            <div class="status-level" data-status="en">Endangered</div>
+            <div class="status-level" data-status="cr">Critically Endangered</div>
+            <div class="status-level" data-status="ew">Extinct in Wild</div>
+            <div class="status-level" data-status="ex">Extinct</div>
+          </div>
+          <div class="current-status"></div>
+        </div>
+        <div class="info-content"></div>
+      </div>
+      
+      <!-- Fun facts section -->
+      <div class="info-section">
+        <h2>Interesting Facts</h2>
+        <ul class="fun-facts"></ul>
+      </div>
+      
+      <!-- Related animals section -->
+      <div class="info-section">
+        <h2>Related Animals</h2>
+        <div class="related-animals"></div>
+      </div>
+      
+      <!-- References section -->
+      <div class="info-section">
+        <h2>References & Further Reading</h2>
+        <ul class="references"></ul>
       </div>
     </main>
   </div>
@@ -110,6 +137,147 @@
     </svg>
   </div>
 
-  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchAnimalDetails();
+
+      // Theme toggle functionality
+      const themeToggle = document.querySelector(".theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+      });
+    });
+
+    async function fetchAnimalDetails() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const animalId = urlParams.get("id");
+
+      if (!animalId) {
+        document.querySelector(".main-content").innerHTML = "<p>No animal specified.</p>";
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/animalData?id=${animalId}`);
+        const animal = await response.json();
+
+        if (!animal.name) throw new Error("Animal not found");
+
+        // Update document title
+        document.title = `${animal.name} - Animal Encyclopedia`;
+
+        // Breadcrumb
+        document.querySelector(".breadcrumb").innerHTML = `
+          <a href="index.html">Home</a> > 
+          <a href="index.html?classification=${animal.classification}">${animal.classification}s</a> > 
+          <span>${animal.name}</span>
+        `;
+
+        // Animal Header
+        document.querySelector(".animal-header h1").textContent = animal.name;
+        document.querySelector(".scientific-name").textContent = animal.scientificName;
+        document.querySelector(".animal-tags").innerHTML = animal.tags
+          .map((tag) => `<span class="animal-tag">${tag}</span>`)
+          .join("");
+        const statusSpan = document.querySelector(".conservation-status .status");
+        statusSpan.textContent = animal.conservationStatus;
+        statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
+
+        // Gallery
+        document.querySelector(".main-image img").src = animal.image;
+        document.querySelector(".main-image img").alt = animal.name;
+        const thumbnails = document.querySelector(".thumbnail-gallery");
+        thumbnails.innerHTML = animal.images
+          .map((img, index) => `
+            <div class="thumbnail ${index === 0 ? "active" : ""}">
+              <img src="${img}" alt="${animal.name}">
+            </div>
+          `)
+          .join("");
+
+        // Thumbnail interactivity
+        document.querySelectorAll(".thumbnail").forEach((thumb) => {
+          thumb.addEventListener("click", () => {
+            document.querySelectorAll(".thumbnail").forEach((t) => t.classList.remove("active"));
+            thumb.classList.add("active");
+            document.querySelector(".main-image img").src = thumb.querySelector("img").src;
+          });
+        });
+
+        // Quick Facts
+        document.querySelector(".facts-grid").innerHTML = `
+          <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
+          <div class="fact-item"><div class="fact-icon">🍽️</div><div class="fact-label">Diet</div><div class="fact-value">${animal.diet}</div></div>
+          <div class="fact-item"><div class="fact-icon">⏱️</div><div class="fact-label">Lifespan</div><div class="fact-value">${animal.lifespan}</div></div>
+          <div class="fact-item"><div class="fact-icon">📏</div><div class="fact-label">Size</div><div class="fact-value">${animal.size}</div></div>
+          <div class="fact-item"><div class="fact-icon">⚖️</div><div class="fact-label">Weight</div><div class="fact-value">${animal.weight}</div></div>
+          <div class="fact-item"><div class="fact-icon">🌐</div><div class="fact-label">Distribution</div><div class="fact-value">${animal.distribution}</div></div>
+        `;
+
+        // Overview
+        document.querySelector(".info-section:nth-child(4) .info-content").innerHTML = `<p>${animal.overviewText}</p>`;
+
+        // Physical Characteristics
+        document.querySelector(".info-section:nth-child(5) .info-content").innerHTML = `<p>${animal.physicalCharacteristics}</p>`;
+
+        // Behavior
+        document.querySelector(".info-section:nth-child(6) .info-content").innerHTML = `<p>${animal.behavior}</p>`;
+
+        // Habitat & Distribution
+        document.querySelector(".habitat-section .info-content").innerHTML = `<p>${animal.distribution}</p>`;
+        if (animal.mapImage) {
+          document.querySelector(".map-container img").src = animal.mapImage;
+          document.querySelector(".map-container img").alt = `${animal.name} Distribution Map`;
+        }
+
+        // Diet & Feeding
+        document.querySelector(".info-section:nth-child(8) .info-content").innerHTML = `<p>${animal.dietDetails}</p>`;
+
+        // Reproduction
+        document.querySelector(".info-section:nth-child(9) .info-content").innerHTML = `<p>${animal.reproduction}</p>`;
+
+        // Conservation Status
+        const statusMap = {
+          "Least Concern": 0,
+          "Near Threatened": 1,
+          "Vulnerable": 2,
+          "Endangered": 3,
+          "Critically Endangered": 4,
+          "Extinct in Wild": 5,
+          "Extinct": 6
+        };
+        const statusIndex = statusMap[animal.conservationStatus] || 2;
+        const position = (statusIndex / 6) * 100;
+        document.querySelector(".current-status").style.marginLeft = `${position}%`;
+        document.querySelector(".info-section:nth-child(10) .info-content").innerHTML = `<p>${animal.conservationStatus}</p>`;
+
+        // Fun Facts
+        document.querySelector(".fun-facts").innerHTML = animal.funFacts
+          .map((fact) => `<li>${fact}</li>`)
+          .join("");
+
+        // Related Animals
+        document.querySelector(".related-animals").innerHTML = animal.relatedAnimals
+          .map(
+            (rel) => `
+              <div class="related-animal-card">
+                <img src="${rel.image}" alt="${rel.name}">
+                <div class="related-name">${rel.name}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        // References
+        document.querySelector(".references").innerHTML = animal.references
+          .map((ref) => `<li>${ref}</li>`)
+          .join("");
+
+      } catch (error) {
+        console.error("Error fetching animal details:", error);
+        document.querySelector(".main-content").innerHTML = "<p>Animal not found or server error. Please try again later.</p>";
+      }
+    }
+  </script>
 </body>
 </html>
