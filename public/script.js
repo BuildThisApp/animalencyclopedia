@@ -58,6 +58,10 @@ async function fetchAnimalDetails() {
       statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
     }
 
+    // Stop here to test basic rendering
+    console.log("Basic DOM update complete");
+    return; // Comment this out after confirming basic render works
+
     const mainImage = document.querySelector(".main-image img");
     if (mainImage) {
       mainImage.src = animal.image;
