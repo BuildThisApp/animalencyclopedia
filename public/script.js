@@ -15,14 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Set up click listeners for the sidebar category items.
   const categoryItems = document.querySelectorAll(".category-item");
   categoryItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      const type = item.getAttribute("data-type");
-      const value = item.getAttribute("data-value");
-      const title = item.querySelector("span").textContent;
-      
-      // Navigate to the listing page with filter parameters.
-      window.location.href = `/animals.html?filterType=${encodeURIComponent(type)}&filterValue=${encodeURIComponent(value)}&title=${encodeURIComponent(title)}`;
-    });
+item.addEventListener("click", () => {
+  // Navigate to the base animals page so the proper HTML loads
+  window.location.href = '/animals.html';
+});
   });
 });
 
