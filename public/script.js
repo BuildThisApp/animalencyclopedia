@@ -1,4 +1,3 @@
-// script.js
 document.addEventListener("DOMContentLoaded", () => {
   console.log("DOMContentLoaded fired for:", window.location.pathname);
   if (window.location.pathname.includes("animal-info.html")) {
@@ -24,6 +23,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("dark-theme");
+    });
+  }
+
+  // Hamburger menu toggle
+  const hamburgerMenu = document.querySelector(".hamburger-menu");
+  const sidebar = document.querySelector(".sidebar");
+  if (hamburgerMenu && sidebar) {
+    hamburgerMenu.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
     });
   }
 }, { once: true });
