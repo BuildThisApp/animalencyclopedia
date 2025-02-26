@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Animal Encyclopedia</title>
+  <!-- Load global CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <!-- Additional styles for the login form -->
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 120px auto;
+      padding: 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+    .login-container .form-group {
+      margin-bottom: 15px;
+    }
+    .login-container .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .login-container .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .login-container button:hover {
+      background-color: #2980b9;
+    }
+    .login-container p {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .login-container a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    .flashes {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 15px;
+    }
+    .flashes li {
+      padding: 8px 10px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .flashes .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .flashes .danger {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header remains consistent with the rest of the site -->
+  <header>
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 24 24">
+        <path d="M12,22C6.477,22 2,17.523 2,12C2,6.477 6.477,2 12,2C17.523,2 22,6.477 22,12C22,17.523 17.523,22 12,22ZM12,20C16.418,20 20,16.418 20,12C20,7.582 16.418,4 12,4C7.582,4 4,7.582 4,12C4,16.418 7.582,20 12,20ZM11,15H13V17H11V15ZM11,7H13V13H11V7Z"/>
+      </svg>
+      <span>Animal Encyclopedia</span>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search animals..." />
+    </div>
+    <div class="user-actions">
+      <a href="{{ url_for('login') }}" class="login-btn">Log in</a>
+      <a href="{{ url_for('signup') }}" class="signup-btn">Sign up</a>
+    </div>
+  </header>
+  
+  <!-- Login Form Container -->
+  <div class="login-container">
+    <h2>Login</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign up here</a>.</p>
+  </div>
+  
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
