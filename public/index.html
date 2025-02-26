@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Animal Encyclopedia</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
@@ -96,118 +96,7 @@
       <path fill="currentColor" d="M12,18C8.68,18 6,15.32 6,12C6,8.68 8.68,6 12,6C15.32,6 18,8.68 18,12C18,15.32 15.32,18 12,18M20,15.31L23.31,12L20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31Z"/>
     </svg>
   </div>
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      
-      // If an "id" parameter exists, load animal details; otherwise, load the animal list.
-      if (urlParams.has('id')) {
-        fetchAnimalDetails();
-      } else {
-        // Check for filtering parameters (set by sidebar clicks)
-        const filterType = urlParams.get("filterType") || "";
-        const filterValue = urlParams.get("filterValue") || "";
-        const title = urlParams.get("title") || "All Animals";
-        fetchAnimals(filterType, filterValue, title);
-      }
-      
-      // Set up click listeners for the sidebar category items.
-      const categoryItems = document.querySelectorAll(".category-item");
-      categoryItems.forEach((item) => {
-        item.addEventListener("click", () => {
-          const filterType = item.dataset.type;
-          const filterValue = item.dataset.value;
-          const title = item.querySelector("span").textContent.trim();
-          // Navigate to animals.html with the proper query parameters.
-          window.location.href = `/animals.html?filterType=${encodeURIComponent(filterType)}&filterValue=${encodeURIComponent(filterValue)}&title=${encodeURIComponent(title)}`;
-        });
-      });
-    });
-    
-    async function fetchAnimals(type = "", value = "", title = "All Animals") {
-      const categoryTitle = document.getElementById("categoryTitle");
-      const animalGrid = document.getElementById("animalGrid");
-    
-      if (!categoryTitle || !animalGrid) {
-        console.error("Required elements for listing not found.");
-        return;
-      }
-    
-      try {
-        let url = "/api/animalData";
-        if (type && value) {
-          const param = type === "diet" ? "diet" : type === "classification" ? "classification" : "special";
-          url += `?${param}=${encodeURIComponent(value)}`;
-        }
-        
-        const response = await fetch(url);
-        const animals = await response.json();
-    
-        categoryTitle.textContent = title;
-        animalGrid.innerHTML = "";
-    
-        if (animals.length === 0) {
-          animalGrid.innerHTML = "<p>No animals found in this category.</p>";
-          return;
-        }
-    
-        animals.forEach((animal) => {
-          const animalCard = document.createElement("div");
-          animalCard.className = "animal-card";
-          animalCard.innerHTML = `
-            <a href="/animals.html?id=${animal.id}">
-              <div class="animal-img" style="background-image: url('${animal.image}')"></div>
-              <div class="animals">
-                <div class="animal-name">${animal.name}</div>
-                <div class="animal-scientific">${animal.scientificName}</div>
-                <div class="animal-tags">
-                  ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
-                </div>
-              </div>
-            </a>
-          `;
-          animalGrid.appendChild(animalCard);
-        });
-      } catch (error) {
-        console.error("Error fetching animals:", error);
-        animalGrid.innerHTML = "<p>Failed to load animals. Please try again later.</p>";
-      }
-    }
-    
-    async function fetchAnimalDetails() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const animalId = urlParams.get("id");
-    
-      if (!animalId) {
-        document.querySelector(".main-content").innerHTML = "<p>No animal specified.</p>";
-        return;
-      }
-    
-      try {
-        const response = await fetch(`/api/animalData?id=${animalId}`);
-        const animal = await response.json();
-    
-        if (!animal.name) {
-          throw new Error("Animal not found");
-        }
-    
-        document.title = `${animal.name} - Animal Encyclopedia`;
-        document.getElementById("animalName").textContent = animal.name;
-        document.getElementById("scientificName").textContent = animal.scientificName;
-        document.getElementById("animalTags").innerHTML = animal.tags
-          .map((tag) => `<span class="animal-tag">${tag}</span>`)
-          .join("");
-        document.getElementById("mainImage").src = animal.image;
-        document.getElementById("mainImage").alt = animal.name;
-        document.getElementById("overviewText").textContent = animal.overviewText;
-        document.getElementById("diet").textContent = animal.diet;
-        document.getElementById("classification").textContent = animal.classification;
-      } catch (error) {
-        console.error("Error fetching animal details:", error);
-        document.querySelector(".main-content").innerHTML = "<p>Animal not found.</p>";
-      }
-    }
-  </script>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
