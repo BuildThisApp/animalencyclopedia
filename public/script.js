@@ -23,7 +23,7 @@ item.addEventListener("click", () => {
   // Fetch animals based on the selected category
   fetchAnimals(type, value, title);
 });
-
+    
   });
 });
 
