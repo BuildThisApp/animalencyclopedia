@@ -17,8 +17,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal"],
-      image: "1uiDbiGklAZYV6dqL2ztg4WyO3ZzHIToMrg8SE6Gd0MalYppQYJz732h2p-Pip_HXLfcjuk/s1600/RS33503_2017_08_16+giraffe-4+(1).jpg",
-      image: "",
+      image: "https://i.natgeofe.com/n/cdf98bdd-e48d-420e-9a95-2542e7717e33/african-elephant_02.JPG?w=374&h=249",
       overviewText: "Giraffes are known for their long necks...",
     },
     {
