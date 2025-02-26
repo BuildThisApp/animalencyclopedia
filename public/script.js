@@ -7,15 +7,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const categoryItems = document.querySelectorAll(".category-item");
   categoryItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      categoryItems.forEach((i) => i.classList.remove("active"));
-      item.classList.add("active");
+item.addEventListener("click", () => {
+  // Remove any query parameters from the URL
+  history.pushState(null, '', '/animals.html');
+  
+  // Remove active classes and set the new active category
+  categoryItems.forEach((i) => i.classList.remove("active"));
+  item.classList.add("active");
 
-      const type = item.getAttribute("data-type");
-      const value = item.getAttribute("data-value");
-      const title = item.querySelector("span").textContent;
-      fetchAnimals(type, value, title);
-    });
+  // Get filter values and update title
+  const type = item.getAttribute("data-type");
+  const value = item.getAttribute("data-value");
+  const title = item.querySelector("span").textContent;
+  
+  // Fetch animals based on the selected category
+  fetchAnimals(type, value, title);
+});
+
   });
 });
 
