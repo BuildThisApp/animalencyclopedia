@@ -5,7 +5,7 @@
       "destination": "/api/animalData.js"
     },
     {
-      "source": "/animals/:path*",
+      "source": "/animals/:category/:animal",
       "destination": "/public/animals.html"
     },
     {
