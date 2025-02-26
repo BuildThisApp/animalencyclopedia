@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   categoryItems.forEach((item) => {
 item.addEventListener("click", () => {
   // Navigate to the base animals page so the proper HTML loads
-  window.location.href = '/animal-info.html';
+  window.location.href = '/animals.html';
 });
   });
 });
@@ -56,9 +56,9 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
       const animalCard = document.createElement("div");
       animalCard.className = "animal-card";
       animalCard.innerHTML = `
-        <a href="/animal-info.html?id=${animal.id}">
+        <a href="/animals.html?id=${animal.id}">
           <div class="animal-img" style="background-image: url('${animal.image}')"></div>
-          <div class="animal-info">
+          <div class="animals">
             <div class="animal-name">${animal.name}</div>
             <div class="animal-scientific">${animal.scientificName}</div>
             <div class="animal-tags">
