@@ -1,38 +1,53 @@
 document.addEventListener("DOMContentLoaded", () => {
-  if (window.location.pathname.includes("animals.html")) {
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  // If an "id" parameter exists, load animal details; otherwise, load the animal list.
+  if (urlParams.has('id')) {
     fetchAnimalDetails();
   } else {
-    fetchAnimals();
+    // Check for filtering parameters (set by sidebar clicks)
+    const filterType = urlParams.get("filterType") || "";
+    const filterValue = urlParams.get("filterValue") || "";
+    const title = urlParams.get("title") || "All Animals";
+    fetchAnimals(filterType, filterValue, title);
   }
-
+  
+  // Set up click listeners for the sidebar category items.
   const categoryItems = document.querySelectorAll(".category-item");
   categoryItems.forEach((item) => {
     item.addEventListener("click", () => {
-      categoryItems.forEach((i) => i.classList.remove("active"));
-      item.classList.add("active");
-
       const type = item.getAttribute("data-type");
       const value = item.getAttribute("data-value");
       const title = item.querySelector("span").textContent;
-      fetchAnimals(type, value, title);
+      
+      // Navigate to the listing page with filter parameters.
+      window.location.href = `/animals.html?filterType=${encodeURIComponent(type)}&filterValue=${encodeURIComponent(value)}&title=${encodeURIComponent(title)}`;
     });
   });
 });
 
 async function fetchAnimals(type = "", value = "", title = "All Animals") {
+  const categoryTitle = document.getElementById("categoryTitle");
+  const animalGrid = document.getElementById("animalGrid");
+
+  // If these elements don't exist, the HTML structure is not what we expect.
+  if (!categoryTitle || !animalGrid) {
+    console.error("Required elements for listing not found.");
+    return;
+  }
+
   try {
     let url = "/api/animalData";
     if (type && value) {
+      // Determine the appropriate query parameter based on the type.
       const param = type === "diet" ? "diet" : type === "classification" ? "classification" : "special";
-      url += ?${param}=${encodeURIComponent(value)};
+      url += `?${param}=${encodeURIComponent(value)}`;
     }
-
+    
     const response = await fetch(url);
     const animals = await response.json();
 
-    const animalGrid = document.getElementById("animalGrid");
-    const categoryTitle = document.getElementById("categoryTitle");
-
+    // Update the title and clear any previous animal cards.
     categoryTitle.textContent = title;
     animalGrid.innerHTML = "";
 
@@ -44,23 +59,22 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
     animals.forEach((animal) => {
       const animalCard = document.createElement("div");
       animalCard.className = "animal-card";
-      animalCard.innerHTML = 
+      animalCard.innerHTML = `
         <a href="/animals.html?id=${animal.id}">
           <div class="animal-img" style="background-image: url('${animal.image}')"></div>
           <div class="animal-info">
             <div class="animal-name">${animal.name}</div>
             <div class="animal-scientific">${animal.scientificName}</div>
             <div class="animal-tags">
-              ${animal.tags.map((tag) => <span class="animal-tag">${tag}</span>).join("")}
+              ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
             </div>
           </div>
         </a>
-      ;
+      `;
       animalGrid.appendChild(animalCard);
     });
   } catch (error) {
     console.error("Error fetching animals:", error);
-    const animalGrid = document.getElementById("animalGrid");
     animalGrid.innerHTML = "<p>Failed to load animals. Please try again later.</p>";
   }
 }
@@ -75,18 +89,20 @@ async function fetchAnimalDetails() {
   }
 
   try {
-    const response = await fetch(/api/animalData?id=${animalId});
+    const response = await fetch(`/api/animalData?id=${animalId}`);
     const animal = await response.json();
 
     if (!animal.name) {
       throw new Error("Animal not found");
     }
 
-    document.title = ${animal.name} - Animal Encyclopedia;
+    document.title = `${animal.name} - Animal Encyclopedia`;
+    
+    // Assuming your animal detail page includes these elements.
     document.getElementById("animalName").textContent = animal.name;
     document.getElementById("scientificName").textContent = animal.scientificName;
     document.getElementById("animalTags").innerHTML = animal.tags
-      .map((tag) => <span class="animal-tag">${tag}</span>)
+      .map((tag) => `<span class="animal-tag">${tag}</span>`)
       .join("");
     document.getElementById("mainImage").src = animal.image;
     document.getElementById("mainImage").alt = animal.name;
