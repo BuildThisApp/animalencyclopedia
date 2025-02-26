@@ -18,34 +18,74 @@ export default function handler(req, res) {
       classification: "Mammal",
       tags: ["Herbivore", "Mammal"],
       image: "https://example.com/giraffe.jpg",
-      overviewText: "Giraffes are known for their long necks and distinctive spots...",
+      overviewText: "Giraffes are known for their long necks...",
     },
     {
-      id: "panda",
-      name: "Giant Panda",
-      scientificName: "Ailuropoda melanoleuca",
-      diet: "Herbivore",
+      id: "lion",
+      name: "Lion",
+      scientificName: "Panthera leo",
+      diet: "Carnivore",
       classification: "Mammal",
-      tags: ["Herbivore", "Mammal", "Endangered"],
-      image: "https://example.com/panda.jpg",
-      overviewText: "Giant Pandas are famous for their black-and-white fur...",
+      tags: ["Carnivore", "Mammal"],
+      image: "https://example.com/lion.jpg",
+      overviewText: "Lions are apex predators known as the king of the jungle...",
+    },
+    {
+      id: "eagle",
+      name: "Bald Eagle",
+      scientificName: "Haliaeetus leucocephalus",
+      diet: "Carnivore",
+      classification: "Bird",
+      tags: ["Carnivore", "Bird"],
+      image: "https://example.com/eagle.jpg",
+      overviewText: "Bald Eagles are majestic birds of prey...",
+    },
+    {
+      id: "bear",
+      name: "Grizzly Bear",
+      scientificName: "Ursus arctos horribilis",
+      diet: "Omnivore",
+      classification: "Mammal",
+      tags: ["Omnivore", "Mammal"],
+      image: "https://example.com/bear.jpg",
+      overviewText: "Grizzly Bears are powerful omnivores...",
     },
   ];
 
   if (req.method === "GET") {
-    // If an 'id' query parameter is provided, return a single animal
-    const { id } = req.query;
+    const { id, diet, classification, special } = req.query;
+
+    let filteredAnimals = [...animals];
+
+    // Filter by individual animal ID
     if (id) {
       const animal = animals.find((a) => a.id === id);
       if (animal) {
-        res.status(200).json(animal);
-      } else {
-        res.status(404).json({ error: "Animal not found" });
+        return res.status(200).json(animal);
       }
-    } else {
-      // Otherwise, return the full list of animals
-      res.status(200).json(animals);
+      return res.status(404).json({ error: "Animal not found" });
     }
+
+    // Filter by diet
+    if (diet) {
+      filteredAnimals = filteredAnimals.filter((a) => a.diet.toLowerCase() === diet.toLowerCase());
+    }
+
+    // Filter by classification
+    if (classification) {
+      filteredAnimals = filteredAnimals.filter(
+        (a) => a.classification.toLowerCase() === classification.toLowerCase()
+      );
+    }
+
+    // Filter by special tags (e.g., Endangered, Extinct, Mythical)
+    if (special) {
+      filteredAnimals = filteredAnimals.filter((a) =>
+        a.tags.map((t) => t.toLowerCase()).includes(special.toLowerCase())
+      );
+    }
+
+    res.status(200).json(filteredAnimals);
   } else {
     res.status(405).json({ error: "Method not allowed" });
   }
