@@ -488,25 +488,75 @@ header {
   }
 }
 
+/* Hamburger menu */
+.hamburger-menu {
+  display: none; /* Hidden by default on larger screens */
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #2c3e50;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+/* Sidebar adjustments */
+.sidebar {
+  width: 250px;
+  background-color: white;
+  padding: 80px 15px 20px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease; /* Smooth slide effect */
+}
+
+/* Mobile view */
 @media (max-width: 768px) {
+  .hamburger-menu {
+    display: block; /* Show hamburger on small screens */
+  }
+
+  .sidebar {
+    left: auto; /* Remove left positioning */
+    right: 0; /* Move to right */
+    transform: translateX(100%); /* Hide off-screen to the right */
+    z-index: 2000; /* Above main content */
+  }
+
+  .sidebar.active {
+    transform: translateX(0); /* Slide in when active */
+    box-shadow: -2px 0 10px rgba(0,0,0,0.05); /* Shadow on left */
+  }
+
   .main-content {
-    margin-left: 0;
+    margin-left: 0; /* Full width when sidebar is hidden */
     padding: 80px 15px 15px;
   }
 
-  .facts-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px;
   }
 
   .search-bar {
     max-width: 100%;
     margin: 0;
+    order: 3; /* Move below logo and buttons */
+    width: 100%;
+  }
+
+  .user-actions {
+    order: 2; /* Keep buttons next to logo */
+  }
+
+  .hamburger-menu {
+    order: 4; /* Position hamburger last in flex */
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
