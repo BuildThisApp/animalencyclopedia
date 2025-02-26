@@ -12,12 +12,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const type = item.getAttribute("data-type");
       const value = item.getAttribute("data-value");
-      fetchAnimals(type, value);
+      const title = item.querySelector("span").textContent; // Use display text for title
+      fetchAnimals(type, value, title);
     });
   });
 });
 
-async function fetchAnimals(type = "", value = "") {
+async function fetchAnimals(type = "", value = "", title = "All Animals") {
   try {
     // Construct the API URL based on the filter
     let url = "/api/animalData";
@@ -32,8 +33,8 @@ async function fetchAnimals(type = "", value = "") {
     const animalGrid = document.getElementById("animalGrid");
     const categoryTitle = document.getElementById("categoryTitle");
 
-    // Update the title
-    categoryTitle.textContent = value || "All Animals";
+    // Update the title with the display text
+    categoryTitle.textContent = title;
 
     // Clear existing content
     animalGrid.innerHTML = "";
