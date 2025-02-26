@@ -6,7 +6,7 @@
     },
     {
       "source": "/animals/:category/:animal",
-      "destination": "/public/animals.html"
+      "destination": "/public/animal-info.html"
     },
     {
       "source": "/:path*",
