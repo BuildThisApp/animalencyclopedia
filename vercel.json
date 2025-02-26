@@ -1,6 +1,16 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/animalData.js" },
-    { "source": "/(.*)", "destination": "/public/$1" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/animalData.js"
+    },
+    {
+      "source": "/animals/:category/:animal",
+      "destination": "/public/animals.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/public/:path*"
+    }
   ]
 }
