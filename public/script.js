@@ -4,20 +4,24 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchAnimalDetails();
   } else {
     fetchAnimals();
+  }
 
-    const categoryItems = document.querySelectorAll(".category-item");
-    categoryItems.forEach((item) => {
-      item.addEventListener("click", () => {
+  const categoryItems = document.querySelectorAll(".category-item");
+  categoryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const type = item.getAttribute("data-type");
+      const value = item.getAttribute("data-value");
+      const title = item.querySelector("span").textContent;
+      
+      if (window.location.pathname.includes("animal-info.html")) {
+        window.location.href = `index.html?${type}=${encodeURIComponent(value)}`;
+      } else {
         categoryItems.forEach((i) => i.classList.remove("active"));
         item.classList.add("active");
-
-        const type = item.getAttribute("data-type");
-        const value = item.getAttribute("data-value");
-        const title = item.querySelector("span").textContent;
         fetchAnimals(type, value, title);
-      });
+      }
     });
-  }
+  });
 
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
@@ -26,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hamburger menu toggle
   const hamburgerMenu = document.querySelector(".hamburger-menu");
   const sidebar = document.querySelector(".sidebar");
   if (hamburgerMenu && sidebar) {
@@ -35,6 +38,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 }, { once: true });
+
+function handleInitialCategory() {
+  const urlParams = new URLSearchParams(window.location.search);
+  let type = "", value = "", title = "All Animals";
+  
+  if (urlParams.has("diet")) {
+    type = "diet";
+    value = urlParams.get("diet");
+    title = value + "s";
+  } else if (urlParams.has("classification")) {
+    type = "classification";
+    value = urlParams.get("classification");
+    title = value + "s";
+  } else if (urlParams.has("special")) {
+    type = "special";
+    value = urlParams.get("special");
+    title = value === "Endangered" ? "Endangered Species" : 
+            value === "Extinct" ? "Extinct Animals" : 
+            "Mythical Animals";
+  }
+
+  if (type && value) {
+    fetchAnimals(type, value, title);
+    const activeItem = document.querySelector(`.category-item[data-type="${type}"][data-value="${value}"]`);
+    if (activeItem) activeItem.classList.add("active");
+  }
+}
+
+if (!window.location.pathname.includes("animal-info.html")) {
+  handleInitialCategory();
+}
 
 async function fetchAnimals(type = "", value = "", title = "All Animals") {
   console.log("Fetching animals with type:", type, "value:", value);
