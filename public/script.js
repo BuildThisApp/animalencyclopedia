@@ -1,9 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("DOMContentLoaded fired for:", window.location.pathname);
+
+  // Check which page we're on and initialize accordingly
   if (window.location.pathname.includes("animal-info.html")) {
     fetchAnimalDetails();
   } else {
-    fetchAnimals();
+    // For index.html, always fetch animals and handle URL parameters
+    handleInitialCategory();
+    fetchAnimals(); // This will be overridden by handleInitialCategory if parameters exist
   }
 
   const categoryItems = document.querySelectorAll(".category-item");
@@ -59,15 +63,14 @@ function handleInitialCategory() {
             "Mythical Animals";
   }
 
+  // If we have a category from URL parameters, fetch filtered animals
   if (type && value) {
     fetchAnimals(type, value, title);
     const activeItem = document.querySelector(`.category-item[data-type="${type}"][data-value="${value}"]`);
     if (activeItem) activeItem.classList.add("active");
+    return true; // Indicate we handled a category
   }
-}
-
-if (!window.location.pathname.includes("animal-info.html")) {
-  handleInitialCategory();
+  return false; // No category handled
 }
 
 async function fetchAnimals(type = "", value = "", title = "All Animals") {
@@ -126,7 +129,6 @@ async function fetchAnimalDetails() {
   const urlParams = new URLSearchParams(window.location.search);
   const animalId = urlParams.get("id");
 
-  // Always set a basic breadcrumb
   const breadcrumb = document.querySelector(".breadcrumb");
   if (breadcrumb) {
     breadcrumb.innerHTML = `
@@ -160,7 +162,6 @@ async function fetchAnimalDetails() {
     console.log("Updating DOM");
     document.title = `${animal.name} - Animal Encyclopedia`;
     
-    // Update breadcrumb with animal-specific info
     if (breadcrumb) {
       breadcrumb.innerHTML = `
         <a href="index.html">Home</a> > 
