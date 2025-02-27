@@ -9,6 +9,17 @@ document.addEventListener("DOMContentLoaded", () => {
     handleInitialCategory();
   }
 
+  // Search functionality
+  const searchInput = document.querySelector(".search-bar input");
+  if (searchInput) {
+    searchInput.addEventListener("input", debounce(searchAnimals, 300)); // Debounce for 300ms to prevent excessive API calls
+    searchInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        searchAnimals(); // Trigger search on Enter key
+      }
+    });
+  }
+
   const categoryItems = document.querySelectorAll(".category-item");
   categoryItems.forEach((item) => {
     item.addEventListener("click", () => {
@@ -325,5 +336,88 @@ async function fetchAnimalDetails() {
       `;
     }
     document.querySelector(".main-content").innerHTML = "<p>Animal not found or server error. Please try again later.</p>";
+  }
+}
+
+// Debounce function to limit API calls during typing
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+// Search function to fetch and display animals based on search query
+async function searchAnimals() {
+  const searchInput = document.querySelector(".search-bar input");
+  const query = searchInput?.value.trim();
+
+  if (!query) {
+    // If search query is empty, show all animals or reset to default
+    if (window.location.pathname.includes("animal-info.html")) {
+      fetchAnimalDetails(); // Reload the current animal details
+    } else {
+      handleInitialCategory(); // Reset to categories or all animals on index
+    }
+    return;
+  }
+
+  try {
+    const response = await fetch(`/api/animalData?search=${encodeURIComponent(query)}`);
+    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+    const animals = await response.json();
+    console.log("Search results received:", animals);
+
+    const animalGrid = document.getElementById("animalGrid");
+    const categoryTitle = document.getElementById("categoryTitle");
+    const breadcrumb = document.querySelector(".breadcrumb");
+
+    if (!animalGrid || !categoryTitle) throw new Error("DOM elements not found");
+
+    // Update title and breadcrumb for search results
+    categoryTitle.textContent = `Search Results for "${query}"`;
+    if (breadcrumb && !window.location.pathname.includes("animal-info.html")) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>Search Results for "${query}"</span>
+      `;
+    }
+
+    animalGrid.innerHTML = "";
+
+    if (animals.length === 0) {
+      animalGrid.innerHTML = "<p>No animals found matching your search.</p>";
+      return;
+    }
+
+    animals.forEach((animal) => {
+      const animalCard = document.createElement("div");
+      animalCard.className = "animal-card";
+      animalCard.innerHTML = `
+        <a href="/animal-info.html?id=${animal.id}">
+          <div class="animal-img" style="background-image: url('${animal.image}')"></div>
+          <div class="animal-info">
+            <div class="animal-name">${animal.name}</div>
+            <div class="animal-scientific">${animal.scientificName}</div>
+            <div class="animal-tags">
+              ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
+            </div>
+          </div>
+        </a>
+      `;
+      animalGrid.appendChild(animalCard);
+    });
+    console.log("Search results updated");
+  } catch (error) {
+    console.error("Error searching animals:", error);
+    const animalGrid = document.getElementById("animalGrid");
+    if (animalGrid) {
+      animalGrid.innerHTML = "<p>Failed to search animals. Please try again later.</p>";
+    }
   }
 }
