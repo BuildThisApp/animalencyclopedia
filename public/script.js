@@ -360,7 +360,7 @@ function debounce(func, wait) {
 // Search function to fetch and display animals based on search query
 async function searchAnimals() {
   const searchInput = document.querySelector(".search-bar input");
-  const query = searchInput?.value.trim();
+  const query = searchInput?.value.trim().toLowerCase();
 
   console.log("Searching for:", query); // Debug: Log the search query
 
@@ -381,51 +381,241 @@ async function searchAnimals() {
     const animals = await response.json();
     console.log("Search results received:", animals);
 
-    const animalGrid = document.getElementById("animalGrid");
-    const categoryTitle = document.getElementById("categoryTitle");
-    const breadcrumb = document.querySelector(".breadcrumb");
-
-    if (!animalGrid || !categoryTitle) throw new Error("DOM elements not found");
-
-    // Update title and breadcrumb for search results
-    categoryTitle.textContent = `Search Results for "${query}"`;
-    if (breadcrumb && !window.location.pathname.includes("animal-info.html")) {
-      breadcrumb.innerHTML = `
-        <a href="index.html">Home</a> > 
-        <span>Search Results for "${query}"</span>
-      `;
-    }
-
-    animalGrid.innerHTML = "";
-
-    if (animals.length === 0) {
-      animalGrid.innerHTML = "<p>No animals found matching your search.</p>";
-      return;
-    }
-
-    animals.forEach((animal) => {
-      const animalCard = document.createElement("div");
-      animalCard.className = "animal-card";
-      animalCard.innerHTML = `
-        <a href="/animal-info.html?id=${animal.id}">
-          <div class="animal-img" style="background-image: url('${animal.image}')"></div>
-          <div class="animal-info">
-            <div class="animal-name">${animal.name}</div>
-            <div class="animal-scientific">${animal.scientificName}</div>
-            <div class="animal-tags">
-              ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
-            </div>
-          </div>
-        </a>
-      `;
-      animalGrid.appendChild(animalCard);
-    });
-    console.log("Search results updated");
+    displaySearchResults(animals, query);
   } catch (error) {
     console.error("Error searching animals:", error);
     const animalGrid = document.getElementById("animalGrid");
     if (animalGrid) {
       animalGrid.innerHTML = "<p>Failed to search animals. Please try again later.</p>";
     }
+  }
+}
+
+// Helper function to display search results
+function displaySearchResults(animals, query) {
+  const animalGrid = document.getElementById("animalGrid");
+  const categoryTitle = document.getElementById("categoryTitle");
+  const breadcrumb = document.querySelector(".breadcrumb");
+
+  if (!animalGrid || !categoryTitle) throw new Error("DOM elements not found");
+
+  // Filter animals based on name, scientific name, and tags
+  const filteredAnimals = animals.filter(animal => 
+    animal.name.toLowerCase().includes(query) ||
+    (animal.scientificName && animal.scientificName.toLowerCase().includes(query)) ||
+    (animal.tags && animal.tags.some(tag => tag.toLowerCase().includes(query)))
+  );
+
+  // Update title and breadcrumb for search results
+  categoryTitle.textContent = `Search Results for "${query}"`;
+  if (breadcrumb && !window.location.pathname.includes("animal-info.html")) {
+    breadcrumb.innerHTML = `
+      <a href="index.html">Home</a> > 
+      <span>Search Results for "${query}"</span>
+    `;
+  }
+
+  animalGrid.innerHTML = "";
+
+  if (filteredAnimals.length === 0) {
+    animalGrid.innerHTML = "<p>No animals found matching your search.</p>";
+    return;
+  }
+
+  filteredAnimals.forEach((animal) => {
+    const animalCard = document.createElement("div");
+    animalCard.className = "animal-card";
+    animalCard.innerHTML = `
+      <a href="/animal-info.html?id=${animal.id}">
+        <div class="animal-img" style="background-image: url('${animal.image}')"></div>
+        <div class="animal-info">
+          <div class="animal-name">${animal.name}</div>
+          <div class="animal-scientific">${animal.scientificName}</div>
+          <div class="animal-tags">
+            ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
+          </div>
+        </a>
+      </div>
+    `;
+    animalGrid.appendChild(animalCard);
+  });
+  console.log("Search results updated");
+}
+
+async function fetchAnimalDetails() {
+  console.log("Starting fetchAnimalDetails");
+  const urlParams = new URLSearchParams(window.location.search);
+  const animalId = urlParams.get("id");
+
+  const breadcrumb = document.querySelector(".breadcrumb");
+  if (breadcrumb) {
+    breadcrumb.innerHTML = `
+      <a href="index.html">Home</a> > 
+      <span>Loading...</span>
+    `;
+  }
+
+  if (!animalId) {
+    console.log("No animal ID provided");
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>No animal specified</span>
+      `;
+    }
+    document.querySelector(".main-content").innerHTML = "<p>No animal specified.</p>";
+    return;
+  }
+
+  try {
+    console.log(`Fetching data for ID: ${animalId}`);
+    const response = await fetch(`/api/animalData?id=${animalId}`);
+    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+    
+    const animal = await response.json();
+    console.log("Received animal data:", animal);
+
+    if (!animal || !animal.name) throw new Error("Invalid animal data");
+
+    console.log("Updating DOM");
+    document.title = `${animal.name} - Animal Encyclopedia`;
+    
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <a href="index.html?classification=${animal.classification}">${animal.classification}s</a> > 
+        <span>${animal.name}</span>
+      `;
+    }
+
+    const headerH1 = document.querySelector(".animal-header h1");
+    if (headerH1) headerH1.textContent = animal.name;
+
+    const scientificName = document.querySelector(".scientific-name");
+    if (scientificName) scientificName.textContent = animal.scientificName;
+
+    const tags = document.querySelector(".animal-tags");
+    if (tags) tags.innerHTML = animal.tags
+      .map((tag) => `<span class="animal-tag">${tag}</span>`)
+      .join("");
+
+    const statusSpan = document.querySelector(".conservation-status .status");
+    if (statusSpan) {
+      statusSpan.textContent = animal.conservationStatus;
+      statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
+    }
+
+    const mainImage = document.querySelector(".main-image img");
+    if (mainImage) {
+      mainImage.src = animal.image;
+      mainImage.alt = animal.name;
+    }
+
+    const thumbnails = document.querySelector(".thumbnail-gallery");
+    if (thumbnails) {
+      thumbnails.innerHTML = animal.images
+        .map((img, index) => `
+          <div class="thumbnail ${index === 0 ? "active" : ""}">
+            <img src="${img}" alt="${animal.name}">
+          </div>
+        `)
+        .join("");
+
+      document.querySelectorAll(".thumbnail").forEach((thumb) => {
+        thumb.addEventListener("click", () => {
+          console.log("Thumbnail clicked");
+          document.querySelectorAll(".thumbnail").forEach((t) => t.classList.remove("active"));
+          thumb.classList.add("active");
+          mainImage.src = thumb.querySelector("img").src;
+        });
+      });
+    }
+
+    const factsGrid = document.querySelector(".facts-grid");
+    if (factsGrid) factsGrid.innerHTML = `
+      <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
+      <div class="fact-item"><div class="fact-icon">🍽️</div><div class="fact-label">Diet</div><div class="fact-value">${animal.diet}</div></div>
+      <div class="fact-item"><div class="fact-icon">⏱️</div><div class="fact-label">Lifespan</div><div class="fact-value">${animal.lifespan}</div></div>
+      <div class="fact-item"><div class="fact-icon">📏</div><div class="fact-label">Size</div><div class="fact-value">${animal.size}</div></div>
+      <div class="fact-item"><div class="fact-icon">⚖️</div><div class="fact-label">Weight</div><div class="fact-value">${animal.weight}</div></div>
+      <div class="fact-item"><div class="fact-icon">🌐</div><div class="fact-label">Distribution</div><div class="fact-value">${animal.distribution}</div></div>
+    `;
+
+    const overview = document.querySelector(".info-section:nth-child(4) .info-content");
+    if (overview) overview.innerHTML = `<p>${animal.overviewText}</p>`;
+
+    const physical = document.querySelector(".info-section:nth-child(5) .info-content");
+    if (physical) physical.innerHTML = `<p>${animal.physicalCharacteristics}</p>`;
+
+    const behavior = document.querySelector(".info-section:nth-child(6) .info-content");
+    if (behavior) behavior.innerHTML = `<p>${animal.behavior}</p>`;
+
+    const habitat = document.querySelector(".habitat-section .info-content");
+    if (habitat) habitat.innerHTML = `<p>${animal.distribution}</p>`;
+
+    const mapImage = document.querySelector(".map-container img");
+    if (animal.mapImage && mapImage) {
+      mapImage.src = animal.mapImage;
+      mapImage.alt = `${animal.name} Distribution Map`;
+    }
+
+    const diet = document.querySelector(".info-section:nth-child(8) .info-content");
+    if (diet) diet.innerHTML = `<p>${animal.dietDetails}</p>`;
+
+    const reproduction = document.querySelector(".info-section:nth-child(9) .info-content");
+    if (reproduction) reproduction.innerHTML = `<p>${animal.reproduction}</p>`;
+
+    const conservation = document.querySelector(".info-section:nth-child(10) .info-content");
+    if (conservation) conservation.innerHTML = `<p>${animal.conservationStatus}</p>`;
+
+    const statusMeter = document.querySelector(".current-status");
+    if (statusMeter) {
+      const statusMap = {
+        "Least Concern": 0,
+        "Near Threatened": 1,
+        "Vulnerable": 2,
+        "Endangered": 3,
+        "Critically Endangered": 4,
+        "Extinct in Wild": 5,
+        "Extinct": 6
+      };
+      const statusIndex = statusMap[animal.conservationStatus] || 2;
+      const position = (statusIndex / 6) * 100;
+      statusMeter.style.marginLeft = `${position}%`;
+    }
+
+    const funFacts = document.querySelector(".fun-facts");
+    if (funFacts) funFacts.innerHTML = animal.funFacts
+      .map((fact) => `<li>${fact}</li>`)
+      .join("");
+
+    const related = document.querySelector(".related-animals");
+    if (related) related.innerHTML = animal.relatedAnimals
+      .map(
+        (rel) => `
+          <div class="related-animal-card">
+            <img src="${rel.image}" alt="${rel.name}">
+            <div class="related-name">${rel.name}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    const references = document.querySelector(".references");
+    if (references) references.innerHTML = animal.references
+      .map((ref) => `<li>${ref}</li>`)
+      .join("");
+
+    console.log("DOM update complete");
+
+  } catch (error) {
+    console.error("Error fetching animal details:", error);
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>Error loading animal</span>
+      `;
+    }
+    document.querySelector(".main-content").innerHTML = "<p>Animal not found or server error. Please try again later.</p>";
   }
 }
