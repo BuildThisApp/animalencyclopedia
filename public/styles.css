@@ -39,6 +39,7 @@ header {
   gap: 10px;
   font-weight: bold;
   font-size: 24px;
+    text-decoration: none; /* Removes underline from the link */
   color: #2c3e50;
 }
 
