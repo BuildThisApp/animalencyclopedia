@@ -126,8 +126,23 @@ async function fetchAnimalDetails() {
   const urlParams = new URLSearchParams(window.location.search);
   const animalId = urlParams.get("id");
 
+  // Always set a basic breadcrumb
+  const breadcrumb = document.querySelector(".breadcrumb");
+  if (breadcrumb) {
+    breadcrumb.innerHTML = `
+      <a href="index.html">Home</a> > 
+      <span>Loading...</span>
+    `;
+  }
+
   if (!animalId) {
     console.log("No animal ID provided");
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>No animal specified</span>
+      `;
+    }
     document.querySelector(".main-content").innerHTML = "<p>No animal specified.</p>";
     return;
   }
@@ -145,12 +160,14 @@ async function fetchAnimalDetails() {
     console.log("Updating DOM");
     document.title = `${animal.name} - Animal Encyclopedia`;
     
-    const breadcrumb = document.querySelector(".breadcrumb");
-    if (breadcrumb) breadcrumb.innerHTML = `
-      <a href="index.html">Home</a> > 
-      <a href="index.html?classification=${animal.classification}">${animal.classification}s</a> > 
-      <span>${animal.name}</span>
-    `;
+    // Update breadcrumb with animal-specific info
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <a href="index.html?classification=${animal.classification}">${animal.classification}s</a> > 
+        <span>${animal.name}</span>
+      `;
+    }
 
     const headerH1 = document.querySelector(".animal-header h1");
     if (headerH1) headerH1.textContent = animal.name;
@@ -274,6 +291,12 @@ async function fetchAnimalDetails() {
 
   } catch (error) {
     console.error("Error fetching animal details:", error);
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>Error loading animal</span>
+      `;
+    }
     document.querySelector(".main-content").innerHTML = "<p>Animal not found or server error. Please try again later.</p>";
   }
 }
