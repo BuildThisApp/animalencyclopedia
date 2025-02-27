@@ -1,5 +1,6 @@
 export default function handler(req, res) {
   const animals = [
+    // Original 5 animals with updated public domain images from Wikimedia Commons
     {
       id: "elephant",
       name: "African Elephant",
@@ -7,11 +8,10 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Large"],
-      image: "https://i.natgeofe.com/n/cdf98bdd-e48d-420e-9a95-2542e7717e33/african-elephant_02.JPG?w=374&h=249",
+      image: "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg",
       images: [
-        "https://i.natgeofe.com/n/cdf98bdd-e48d-420e-9a95-2542e7717e33/african-elephant_02.JPG",
-        "https://example.com/elephant-herd.jpg",
-        "https://example.com/elephant-water.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/6/63/African_elephant_warning_raised_trunk.jpg"
       ],
       overviewText: "The African Elephant is the largest land animal on Earth...",
       habitat: "Savannas, Forests, Deserts",
@@ -29,7 +29,7 @@ export default function handler(req, res) {
         "They use their trunks to breathe underwater."
       ],
       relatedAnimals: [
-        { id: "giraffe", name: "Giraffe", image: "https://example.com/giraffe.jpg" }
+        { id: "giraffe", name: "Giraffe", image: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg" }
       ],
       references: ["IUCN Red List"]
     },
@@ -40,10 +40,10 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Tall"],
-      image: "https://example.com/giraffe.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg",
       images: [
-        "https://example.com/giraffe-neck.jpg",
-        "https://example.com/giraffe-eating.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/4/45/Giraffe_Africa.jpg"
       ],
       overviewText: "Giraffes are known for their long necks...",
       habitat: "Savannas, Grasslands",
@@ -58,7 +58,7 @@ export default function handler(req, res) {
       reproduction: "Gestation period is 15 months...",
       funFacts: ["Tallest land animal"],
       relatedAnimals: [
-        { id: "elephant", name: "African Elephant", image: "https://example.com/elephant.jpg" }
+        { id: "elephant", name: "African Elephant", image: "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg" }
       ],
       references: ["National Geographic"]
     },
@@ -69,12 +69,10 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Savanna"],
-      image: "https://example.com/lion.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg",
       images: [
-        "https://example.com/lion-portrait.jpg",
-        "https://example.com/lion-pride.jpg",
-        "https://example.com/lion-hunting.jpg",
-        "https://example.com/lion-cubs.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lion_%28Panthera_leo%29_male.jpg"
       ],
       overviewText: "Lions are apex predators known as the king of the jungle...",
       habitat: "Grasslands, Savannas, Open Woodlands",
@@ -83,19 +81,19 @@ export default function handler(req, res) {
       weight: "Male: 150-250kg, Female: 120-180kg",
       distribution: "Sub-Saharan Africa, Small population in India",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Lions are large, muscular cats with short, tawny coats...",
-      behavior: "Lions are unique among cats for their highly social behavior...",
-      dietDetails: "Primary prey includes zebras, wildebeest, buffalo...",
+      physicalCharacteristics: "Large, muscular build with tawny coat...",
+      behavior: "Social, living in prides with complex hierarchies",
+      dietDetails: "Preys on zebras, wildebeest, buffalo...",
       reproduction: "Gestation period is approximately 110 days...",
       funFacts: [
-        "A lion’s roar can be heard up to 8 kilometers away.",
+        "A lion’s roar can be heard up to 8 km away.",
         "Lions sleep up to 20 hours a day."
       ],
       relatedAnimals: [
-        { id: "tiger", name: "Bengal Tiger", image: "https://example.com/tiger.jpg" },
-        { id: "leopard", name: "Leopard", image: "https://example.com/leopard.jpg" }
+        { id: "tiger", name: "Bengal Tiger", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg" },
+        { id: "leopard", name: "Leopard", image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg" }
       ],
-      references: ["Bauer, H., et al. (2023). Panthera leo. The IUCN Red List."]
+      references: ["IUCN Red List"]
     },
     {
       id: "eagle",
@@ -104,10 +102,10 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Bird",
       tags: ["Carnivore", "Bird"],
-      image: "https://example.com/eagle.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_leucocephalus_-_Alaska.jpg",
       images: [
-        "https://example.com/eagle-flight.jpg",
-        "https://example.com/eagle-nest.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_leucocephalus_-_Alaska.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/0/00/Bald_Eagle_Portrait.jpg"
       ],
       overviewText: "Bald Eagles are majestic birds of prey...",
       habitat: "Near rivers, lakes, coasts",
@@ -116,13 +114,13 @@ export default function handler(req, res) {
       weight: "3-6.3 kg",
       distribution: "North America",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "White head, brown body...",
-      behavior: "Solitary hunters...",
-      dietDetails: "Fish, small mammals...",
-      reproduction: "Lays 1-3 eggs...",
-      funFacts: ["Symbol of the USA"],
+      physicalCharacteristics: "White head and tail with a dark brown body",
+      behavior: "Solitary hunters with impressive aerial skills",
+      dietDetails: "Fish and small mammals",
+      reproduction: "Typically lays 1-3 eggs",
+      funFacts: ["National symbol of the USA"],
       relatedAnimals: [
-        { id: "bear", name: "Grizzly Bear", image: "https://example.com/bear.jpg" }
+        { id: "bear", name: "Grizzly Bear", image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Grizzly_Bear_in_Rocky_Mountains.jpg" }
       ],
       references: ["Audubon Society"]
     },
@@ -133,29 +131,29 @@ export default function handler(req, res) {
       diet: "Omnivore",
       classification: "Mammal",
       tags: ["Omnivore", "Mammal"],
-      image: "https://example.com/bear.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Grizzly_Bear_in_Rocky_Mountains.jpg",
       images: [
-        "https://example.com/bear-forest.jpg",
-        "https://example.com/bear-river.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/4/44/Grizzly_Bear_in_Rocky_Mountains.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/d/d2/Grizzly_Bear_closeup.jpg"
       ],
-      overviewText: "Grizzly Bears are powerful omnivores...",
+      overviewText: "Grizzly Bears are powerful omnivores native to North America...",
       habitat: "Forests, Mountains",
       lifespan: "15-20 years",
       size: "Length: 1.8-2.4m",
       weight: "130-360 kg",
       distribution: "North America",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "Thick fur, strong claws...",
-      behavior: "Solitary, territorial...",
-      dietDetails: "Berries, fish, mammals...",
-      reproduction: "Gestation 6-8 months...",
+      physicalCharacteristics: "Thick fur, prominent shoulder hump",
+      behavior: "Often solitary and territorial",
+      dietDetails: "Berries, fish, and small mammals",
+      reproduction: "Gestation period of 6-8 months",
       funFacts: ["Can run up to 48 km/h"],
       relatedAnimals: [
-        { id: "eagle", name: "Bald Eagle", image: "https://example.com/eagle.jpg" }
+        { id: "eagle", name: "Bald Eagle", image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_leucocephalus_-_Alaska.jpg" }
       ],
       references: ["National Park Service"]
     },
-    // Additional 20 animals:
+    // 20 Additional animals with public domain images
     {
       id: "tiger",
       name: "Bengal Tiger",
@@ -163,11 +161,10 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Striped"],
-      image: "https://example.com/tiger.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg",
       images: [
-        "https://example.com/tiger1.jpg",
-        "https://example.com/tiger2.jpg",
-        "https://example.com/tiger3.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/Tiger_in_Ranthambhore.jpg"
       ],
       overviewText: "The Bengal Tiger is a majestic and powerful predator native to Asia...",
       habitat: "Tropical forests, grasslands",
@@ -176,16 +173,16 @@ export default function handler(req, res) {
       weight: "100-260 kg",
       distribution: "India, Bangladesh, Nepal, Bhutan",
       conservationStatus: "Endangered",
-      physicalCharacteristics: "Striped coat, muscular build",
+      physicalCharacteristics: "Distinctive striped coat and muscular build",
       behavior: "Solitary and territorial",
       dietDetails: "Deer, wild boar, buffalo",
       reproduction: "Gestation period of 104 days",
-      funFacts: ["Largest cat species", "Excellent swimmers"],
+      funFacts: ["Excellent swimmers", "Largest cat species"],
       relatedAnimals: [
-        { id: "lion", name: "African Lion", image: "https://example.com/lion.jpg" },
-        { id: "leopard", name: "Leopard", image: "https://example.com/leopard.jpg" }
+        { id: "lion", name: "African Lion", image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg" },
+        { id: "leopard", name: "Leopard", image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg" }
       ],
-      references: ["IUCN Red List", "National Geographic"]
+      references: ["IUCN Red List"]
     },
     {
       id: "leopard",
@@ -194,26 +191,25 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Spotted"],
-      image: "https://example.com/leopard.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg",
       images: [
-        "https://example.com/leopard1.jpg",
-        "https://example.com/leopard2.jpg",
-        "https://example.com/leopard3.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/28/Leopard_in_Tanzania.jpg"
       ],
-      overviewText: "Leopards are adaptable and secretive big cats known for their spotted coats...",
+      overviewText: "Leopards are adaptable big cats known for their beautiful spotted coats...",
       habitat: "Forests, mountains, savannas",
       lifespan: "12-17 years",
       size: "Length: up to 2.5m",
       weight: "30-90 kg",
       distribution: "Sub-Saharan Africa, Asia",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Spotted coat, excellent climbers",
-      behavior: "Solitary and elusive",
+      physicalCharacteristics: "Spotted fur and excellent climbing skills",
+      behavior: "Solitary and stealthy hunters",
       dietDetails: "Small to medium-sized ungulates",
-      reproduction: "Gestation period of 90-105 days",
-      funFacts: ["Great climbers", "Often seen resting on tree branches"],
+      reproduction: "Gestation of 90-105 days",
+      funFacts: ["Great climbers", "Ambush predators"],
       relatedAnimals: [
-        { id: "tiger", name: "Bengal Tiger", image: "https://example.com/tiger.jpg" }
+        { id: "tiger", name: "Bengal Tiger", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg" }
       ],
       references: ["IUCN Red List"]
     },
@@ -224,23 +220,23 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Bird",
       tags: ["Carnivore", "Bird", "Flightless"],
-      image: "https://example.com/emperor-penguin.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/1/17/Emperor_Penguin_Manchot_empereur.jpg",
       images: [
-        "https://example.com/emperor-penguin1.jpg",
-        "https://example.com/emperor-penguin2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/1/17/Emperor_Penguin_Manchot_empereur.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/3/3c/Emperor_Penguins_in_Antarctica.jpg"
       ],
-      overviewText: "Emperor Penguins are the largest of all penguin species, adapted to the harsh Antarctic climate...",
+      overviewText: "Emperor Penguins are the largest of all penguin species, thriving in the harsh Antarctic climate...",
       habitat: "Antarctic",
       lifespan: "15-20 years",
       size: "Height: 1.1m",
       weight: "20-40 kg",
       distribution: "Antarctic region",
       conservationStatus: "Near Threatened",
-      physicalCharacteristics: "Black and white plumage, robust body",
-      behavior: "Social and form large colonies",
+      physicalCharacteristics: "Black and white plumage with a robust body",
+      behavior: "Social, forming large breeding colonies",
       dietDetails: "Fish, krill, squid",
       reproduction: "Breed during the Antarctic winter",
-      funFacts: ["Endure extreme cold", "Unique breeding cycle"],
+      funFacts: ["Endure extreme cold", "Unique breeding cycles"],
       relatedAnimals: [],
       references: ["Antarctic Research"]
     },
@@ -251,23 +247,23 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Marine"],
-      image: "https://example.com/elephant-seal.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Northern_Elephant_Seal.jpg",
       images: [
-        "https://example.com/elephant-seal1.jpg",
-        "https://example.com/elephant-seal2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/5/5a/Northern_Elephant_Seal.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/4/4f/Northern_Elephant_Seal_at_Lost_Creek.jpg"
       ],
-      overviewText: "Northern Elephant Seals are known for their impressive size and diving capabilities...",
-      habitat: "Coastal areas, Ocean",
+      overviewText: "Northern Elephant Seals are known for their impressive diving ability and massive size...",
+      habitat: "Coastal regions and open ocean",
       lifespan: "14-20 years",
       size: "Length: up to 4.2m",
       weight: "1000-2300 kg",
       distribution: "Pacific Coast of North America",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "Large size with a trunk-like snout",
+      physicalCharacteristics: "Robust body with a trunk-like snout",
       behavior: "Social on land, solitary in water",
       dietDetails: "Fish and squid",
       reproduction: "Seasonal breeding on beaches",
-      funFacts: ["Deep divers, can hold breath over 20 minutes"],
+      funFacts: ["Can hold their breath for over 20 minutes"],
       relatedAnimals: [],
       references: ["Marine Mammal Journal"]
     },
@@ -278,12 +274,12 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Marsupial"],
-      image: "https://example.com/koala.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg",
       images: [
-        "https://example.com/koala1.jpg",
-        "https://example.com/koala2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/3/38/Koala_in_tree.jpg"
       ],
-      overviewText: "Koalas are tree-dwelling marsupials known for their cuddly appearance and reliance on eucalyptus leaves...",
+      overviewText: "Koalas are tree-dwelling marsupials known for their cuddly appearance and eucalyptus diet...",
       habitat: "Eucalyptus forests",
       lifespan: "13-18 years",
       size: "Length: 60-85 cm",
@@ -291,10 +287,10 @@ export default function handler(req, res) {
       distribution: "Eastern Australia",
       conservationStatus: "Vulnerable",
       physicalCharacteristics: "Furry ears and stout body",
-      behavior: "Sedentary, sleep up to 20 hours a day",
+      behavior: "Mostly sedentary, sleeping up to 20 hours a day",
       dietDetails: "Eucalyptus leaves",
-      reproduction: "Gestation around 35 days followed by pouch development",
-      funFacts: ["Unique fingerprints", "Eucalyptus diet specialist"],
+      reproduction: "Short gestation followed by extended pouch life",
+      funFacts: ["Unique fingerprints"],
       relatedAnimals: [],
       references: ["Australian Koala Foundation"]
     },
@@ -305,12 +301,12 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Marsupial", "Jumping"],
-      image: "https://example.com/kangaroo.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/7/76/Red_Kangaroo_-_Melbourne_Zoo.jpg",
       images: [
-        "https://example.com/kangaroo1.jpg",
-        "https://example.com/kangaroo2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/7/76/Red_Kangaroo_-_Melbourne_Zoo.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/24/Red_Kangaroo_Australia.jpg"
       ],
-      overviewText: "Red Kangaroos are the largest marsupials, known for their powerful hind legs and impressive leaps...",
+      overviewText: "Red Kangaroos are the largest marsupials, recognized for their powerful hind legs and leaps...",
       habitat: "Australian Outback",
       lifespan: "6-8 years in the wild",
       size: "Height: up to 2m",
@@ -318,7 +314,7 @@ export default function handler(req, res) {
       distribution: "Australia",
       conservationStatus: "Least Concern",
       physicalCharacteristics: "Strong hind legs and muscular tail",
-      behavior: "Social and live in groups",
+      behavior: "Social, often seen in groups",
       dietDetails: "Grasses and shrubs",
       reproduction: "Gestation period around 30-36 days",
       funFacts: ["Can cover 9 meters in a single leap"],
@@ -332,23 +328,23 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Bear"],
-      image: "https://example.com/panda.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Giant_Panda_in_Beijing_Zoo.jpg",
       images: [
-        "https://example.com/panda1.jpg",
-        "https://example.com/panda2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/0/0f/Giant_Panda_in_Beijing_Zoo.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/9/97/Giant_Panda_eating.jpg"
       ],
-      overviewText: "Giant Pandas are known for their distinctive black and white coat and reliance on bamboo for food...",
+      overviewText: "Giant Pandas are known for their distinctive black and white coat and bamboo diet...",
       habitat: "Temperate broadleaf and mixed forests",
       lifespan: "20 years in the wild",
       size: "Length: 1.2-1.5m",
       weight: "70-100 kg",
       distribution: "China",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Round face with prominent black patches",
-      behavior: "Solitary and spend most of their day eating bamboo",
-      dietDetails: "Bamboo, with occasional small animals",
-      reproduction: "Low birth rate with a gestation of about 135 days",
-      funFacts: ["Symbol of wildlife conservation", "Bamboo lover"],
+      physicalCharacteristics: "Round face with distinctive patches around the eyes",
+      behavior: "Mostly solitary, spending much time eating bamboo",
+      dietDetails: "Primarily bamboo with occasional small animals",
+      reproduction: "Low birth rate with a long gestation period",
+      funFacts: ["Icon of wildlife conservation"],
       relatedAnimals: [],
       references: ["WWF"]
     },
@@ -359,22 +355,22 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Arctic"],
-      image: "https://example.com/polar-bear.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Polar_Bear_-_Alaska.jpg",
       images: [
-        "https://example.com/polar-bear1.jpg",
-        "https://example.com/polar-bear2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/1/1f/Polar_Bear_-_Alaska.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/6/62/Polar_Bear_on_ice.jpg"
       ],
-      overviewText: "Polar Bears are apex predators of the Arctic, adapted to a life on sea ice...",
+      overviewText: "Polar Bears are apex predators of the Arctic, well-adapted to life on sea ice...",
       habitat: "Arctic regions, sea ice",
       lifespan: "20-25 years",
       size: "Height: up to 3m when standing",
       weight: "350-700 kg",
       distribution: "Arctic Circle",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Thick white fur and large body",
-      behavior: "Solitary and excellent swimmers",
-      dietDetails: "Seals and occasionally walruses",
-      reproduction: "Gestation period of 195-265 days",
+      physicalCharacteristics: "Thick white fur and robust body",
+      behavior: "Excellent swimmers and solitary hunters",
+      dietDetails: "Primarily seals",
+      reproduction: "Long gestation with delayed implantation",
       funFacts: ["Can swim for days in search of food"],
       relatedAnimals: [],
       references: ["Polar Bear International"]
@@ -386,12 +382,12 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Pack Animal"],
-      image: "https://example.com/wolf.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/1/15/Gray_Wolf_in_the_Forest.jpg",
       images: [
-        "https://example.com/wolf1.jpg",
-        "https://example.com/wolf2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/1/15/Gray_Wolf_in_the_Forest.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/7/76/Gray_Wolf_running.jpg"
       ],
-      overviewText: "Gray Wolves are known for their pack behavior and howling communication...",
+      overviewText: "Gray Wolves are renowned for their pack behavior and vocal howls...",
       habitat: "Forests, tundra, and mountains",
       lifespan: "6-8 years in the wild",
       size: "Length: 1-1.5m",
@@ -399,10 +395,10 @@ export default function handler(req, res) {
       distribution: "North America, Europe, Asia",
       conservationStatus: "Least Concern",
       physicalCharacteristics: "Thick fur and strong jaws",
-      behavior: "Pack hunters with a strong social structure",
+      behavior: "Pack hunters with complex social structures",
       dietDetails: "Ungulates and smaller mammals",
-      reproduction: "Gestation period of about 63 days",
-      funFacts: ["Howling is a means of communication"],
+      reproduction: "Gestation of about 63 days",
+      funFacts: ["Howling is a key form of communication"],
       relatedAnimals: [],
       references: ["National Geographic"]
     },
@@ -413,23 +409,23 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Aquatic"],
-      image: "https://example.com/crocodile.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Nile_Crocodile.jpg",
       images: [
-        "https://example.com/crocodile1.jpg",
-        "https://example.com/crocodile2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/6/6b/Nile_Crocodile.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/d/dd/Nile_crocodile_closeup.jpg"
       ],
-      overviewText: "Nile Crocodiles are large aquatic reptiles found throughout Sub-Saharan Africa...",
+      overviewText: "Nile Crocodiles are large aquatic reptiles found across Sub-Saharan Africa...",
       habitat: "Rivers and lakes",
       lifespan: "70-100 years",
       size: "Length: up to 6m",
       weight: "400-1000 kg",
       distribution: "Sub-Saharan Africa",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "Powerful jaws and armored skin",
-      behavior: "Ambush predators",
+      physicalCharacteristics: "Powerful jaws and rugged, armored skin",
+      behavior: "Ambush predators with stealthy approaches",
       dietDetails: "Fish, mammals, and birds",
       reproduction: "Lays 20-60 eggs",
-      funFacts: ["Can remain submerged for over an hour"],
+      funFacts: ["Can remain submerged for long periods"],
       relatedAnimals: [],
       references: ["IUCN Red List"]
     },
@@ -440,23 +436,23 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Venomous"],
-      image: "https://example.com/king-cobra.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/1/17/King_Cobra_2005.jpg",
       images: [
-        "https://example.com/king-cobra1.jpg",
-        "https://example.com/king-cobra2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/1/17/King_Cobra_2005.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/0/0d/King_Cobra_in_Sunset.jpg"
       ],
-      overviewText: "King Cobras are the world's longest venomous snakes, known for their potent venom...",
-      habitat: "Forests and grasslands",
+      overviewText: "King Cobras are the longest venomous snakes, recognized for their potent venom...",
+      habitat: "Forests and grasslands in South and Southeast Asia",
       lifespan: "20 years",
       size: "Length: up to 5.5m",
       weight: "Up to 6 kg",
       distribution: "South and Southeast Asia",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Hooded with venomous fangs",
+      physicalCharacteristics: "Hooded head with venomous fangs",
       behavior: "Solitary and territorial",
       dietDetails: "Other snakes and small mammals",
       reproduction: "Lays eggs",
-      funFacts: ["Can raise a third of its body off the ground"],
+      funFacts: ["Can raise a significant portion of its body off the ground"],
       relatedAnimals: [],
       references: ["IUCN Red List"]
     },
@@ -467,23 +463,23 @@ export default function handler(req, res) {
       diet: "Insectivore",
       classification: "Reptile",
       tags: ["Insectivore", "Reptile", "Color-changing"],
-      image: "https://example.com/chameleon.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Veiled_Chameleon.jpg",
       images: [
-        "https://example.com/chameleon1.jpg",
-        "https://example.com/chameleon2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/4/4a/Veiled_Chameleon.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/6/63/Veiled_Chameleon_closeup.jpg"
       ],
-      overviewText: "Veiled Chameleons are renowned for their color-changing abilities and distinctive head crest...",
-      habitat: "Arid, rocky areas",
+      overviewText: "Veiled Chameleons are celebrated for their ability to change color and their distinctive head crest...",
+      habitat: "Arid, rocky regions in the Middle East",
       lifespan: "5-7 years",
       size: "Length: up to 60 cm",
       weight: "Up to 0.5 kg",
-      distribution: "Middle East and parts of Africa",
+      distribution: "Parts of the Middle East and Africa",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "Distinctive head crest and independently moving eyes",
-      behavior: "Territorial and slow-moving",
-      dietDetails: "Insects and small animals",
+      physicalCharacteristics: "Distinct head crest and independently moving eyes",
+      behavior: "Generally territorial and slow-moving",
+      dietDetails: "Insects and small invertebrates",
       reproduction: "Lays eggs",
-      funFacts: ["Can change color based on mood"],
+      funFacts: ["Can alter color based on environment and mood"],
       relatedAnimals: [],
       references: ["Reptile Database"]
     },
@@ -494,23 +490,23 @@ export default function handler(req, res) {
       diet: "Insectivore",
       classification: "Amphibian",
       tags: ["Insectivore", "Amphibian", "Colorful"],
-      image: "https://example.com/red-eyed-tree-frog.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/8/89/Red-eyed_tree_frog.jpg",
       images: [
-        "https://example.com/red-eyed-tree-frog1.jpg",
-        "https://example.com/red-eyed-tree-frog2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/8/89/Red-eyed_tree_frog.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e3/Red-eyed_tree_frog_in_tree.jpg"
       ],
-      overviewText: "Red-eyed Tree Frogs are known for their vibrant red eyes and bright green bodies...",
-      habitat: "Rainforests",
+      overviewText: "Red-eyed Tree Frogs are celebrated for their vibrant red eyes and striking coloration...",
+      habitat: "Rainforests of Central America",
       lifespan: "5-10 years",
       size: "Length: around 7 cm",
       weight: "Up to 30 grams",
       distribution: "Central America",
       conservationStatus: "Least Concern",
-      physicalCharacteristics: "Bright green with red eyes and smooth skin",
-      behavior: "Arboreal and nocturnal",
+      physicalCharacteristics: "Bright green body with red eyes",
+      behavior: "Arboreal and predominantly nocturnal",
       dietDetails: "Insects and small invertebrates",
       reproduction: "Lays eggs in water",
-      funFacts: ["Excellent at camouflage"],
+      funFacts: ["Exceptional camouflage abilities"],
       relatedAnimals: [],
       references: ["Amphibian Ark"]
     },
@@ -521,22 +517,22 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Marine"],
-      image: "https://example.com/dolphin.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bottlenose_dolphin.jpg",
       images: [
-        "https://example.com/dolphin1.jpg",
-        "https://example.com/dolphin2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bottlenose_dolphin.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/9/95/Bottlenose_dolphin_in_water.jpg"
       ],
-      overviewText: "Bottlenose Dolphins are highly intelligent marine mammals known for their playful behavior...",
-      habitat: "Oceans and coastal areas",
+      overviewText: "Bottlenose Dolphins are intelligent and sociable marine mammals known for their playful behavior...",
+      habitat: "Oceans and coastal areas worldwide",
       lifespan: "20-30 years",
       size: "Length: 2-4m",
       weight: "150-650 kg",
       distribution: "Worldwide",
       conservationStatus: "Least Concern",
       physicalCharacteristics: "Streamlined body with a curved dorsal fin",
-      behavior: "Social and highly interactive",
+      behavior: "Highly social and acrobatic",
       dietDetails: "Fish and squid",
-      reproduction: "Gestation period is around 12 months",
+      reproduction: "Gestation period of around 12 months",
       funFacts: ["Use echolocation to navigate"],
       relatedAnimals: [],
       references: ["Marine Mammal Institute"]
@@ -548,20 +544,20 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Fish",
       tags: ["Carnivore", "Fish", "Apex Predator"],
-      image: "https://example.com/great-white-shark.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Great_white_shark.jpg",
       images: [
-        "https://example.com/great-white-shark1.jpg",
-        "https://example.com/great-white-shark2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/5/56/Great_white_shark.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/29/Great_white_shark_closeup.jpg"
       ],
-      overviewText: "Great White Sharks are powerful predators of the ocean, inspiring both fear and fascination...",
-      habitat: "Coastal and offshore waters",
+      overviewText: "Great White Sharks are formidable apex predators of the ocean, widely recognized for their size and strength...",
+      habitat: "Coastal and offshore waters in temperate zones",
       lifespan: "70 years",
       size: "Length: up to 6m",
       weight: "Up to 2,268 kg",
       distribution: "Worldwide in temperate waters",
       conservationStatus: "Vulnerable",
-      physicalCharacteristics: "Streamlined body with a powerful jaw",
-      behavior: "Solitary ambush predators",
+      physicalCharacteristics: "Robust build with a powerful jaw",
+      behavior: "Solitary, ambush predators",
       dietDetails: "Seals, fish, and sea lions",
       reproduction: "Ovoviviparous",
       funFacts: ["Iconic apex predator"],
@@ -575,49 +571,49 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Cephalopod",
       tags: ["Carnivore", "Cephalopod", "Intelligent"],
-      image: "https://example.com/octopus.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/9/93/Octopus_vulgaris.jpg",
       images: [
-        "https://example.com/octopus1.jpg",
-        "https://example.com/octopus2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/9/93/Octopus_vulgaris.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/3/30/Octopus.jpg"
       ],
-      overviewText: "Common Octopuses are known for their intelligence and remarkable ability to camouflage...",
-      habitat: "Oceans and coral reefs",
+      overviewText: "Common Octopuses are known for their intelligence and remarkable camouflage abilities...",
+      habitat: "Oceans and coral reefs worldwide",
       lifespan: "1-2 years",
       size: "Length: up to 1m",
       weight: "Up to 10 kg",
       distribution: "Worldwide",
       conservationStatus: "Not Evaluated",
-      physicalCharacteristics: "Eight arms and a soft body",
+      physicalCharacteristics: "Eight flexible arms and soft body",
       behavior: "Solitary and curious",
       dietDetails: "Crustaceans and small fish",
-      reproduction: "Lays eggs in clusters",
-      funFacts: ["Can escape through tiny openings"],
+      reproduction: "Lays clusters of eggs",
+      funFacts: ["Can squeeze through tiny openings"],
       relatedAnimals: [],
       references: ["Marine Biology Journal"]
     },
     {
       id: "seahorse",
-      name: "Hippocampus",
+      name: "Seahorse",
       scientificName: "Hippocampus kuda",
       diet: "Carnivore",
       classification: "Fish",
       tags: ["Carnivore", "Fish", "Unique"],
-      image: "https://example.com/seahorse.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Seahorse_%28Hippocampus_kuda%29.jpg",
       images: [
-        "https://example.com/seahorse1.jpg",
-        "https://example.com/seahorse2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/6/6f/Seahorse_%28Hippocampus_kuda%29.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/Seahorse_Closeup.jpg"
       ],
-      overviewText: "Seahorses are fascinating for their upright swimming posture and unique reproductive process...",
+      overviewText: "Seahorses are fascinating for their upright swimming posture and unique reproductive behavior...",
       habitat: "Coral reefs and seagrass beds",
       lifespan: "1-5 years",
       size: "Length: 10-30 cm",
       weight: "Up to 0.2 kg",
-      distribution: "Worldwide in temperate and tropical waters",
+      distribution: "Worldwide in tropical and temperate waters",
       conservationStatus: "Vulnerable",
       physicalCharacteristics: "Curved snout and bony armor",
       behavior: "Slow swimmers with monogamous pair bonding",
       dietDetails: "Small crustaceans and plankton",
-      reproduction: "Males carry eggs in a pouch",
+      reproduction: "Males carry eggs in a brood pouch",
       funFacts: ["Unique reproductive role reversal"],
       relatedAnimals: [],
       references: ["Marine Conservation Institute"]
@@ -629,21 +625,21 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Insect",
       tags: ["Herbivore", "Insect", "Migratory"],
-      image: "https://example.com/monarch-butterfly.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/8/80/Monarch_Butterfly_Danaus_plexippus.jpg",
       images: [
-        "https://example.com/monarch-butterfly1.jpg",
-        "https://example.com/monarch-butterfly2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/8/80/Monarch_Butterfly_Danaus_plexippus.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/5/5d/Monarch_butterfly_on_flower.jpg"
       ],
-      overviewText: "Monarch Butterflies are famous for their long migrations across North America...",
-      habitat: "Meadows and gardens",
+      overviewText: "Monarch Butterflies are renowned for their extensive migratory journeys across North America...",
+      habitat: "Meadows, fields, and gardens",
       lifespan: "Up to 6 weeks as adults",
       size: "Wingspan: 8-10 cm",
       weight: "Up to 0.5 g",
       distribution: "North and Central America",
       conservationStatus: "Near Threatened",
-      physicalCharacteristics: "Orange and black wings with white spots",
-      behavior: "Migratory and often seen in large groups",
-      dietDetails: "Nectar from flowers",
+      physicalCharacteristics: "Vivid orange and black wings with white spots",
+      behavior: "Notable for long-distance migration",
+      dietDetails: "Nectar from various flowers",
       reproduction: "Lay clusters of eggs on milkweed",
       funFacts: ["Migrates thousands of kilometers"],
       relatedAnimals: [],
@@ -656,23 +652,23 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Insect",
       tags: ["Herbivore", "Insect", "Pollinator"],
-      image: "https://example.com/honey-bee.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/5/55/Honey_bee_close_up.jpg",
       images: [
-        "https://example.com/honey-bee1.jpg",
-        "https://example.com/honey-bee2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/5/55/Honey_bee_close_up.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/a/a8/Honey_bee_on_flower.jpg"
       ],
-      overviewText: "Honey Bees are vital pollinators in many ecosystems, playing a crucial role in the environment...",
+      overviewText: "Honey Bees are vital pollinators in many ecosystems and play a crucial role in agriculture...",
       habitat: "Gardens, meadows, and forests",
-      lifespan: "5-6 weeks for workers, longer for queens",
+      lifespan: "5-6 weeks for workers; queens live longer",
       size: "Length: around 1.2 cm",
       weight: "Up to 0.1 g",
       distribution: "Worldwide",
       conservationStatus: "Not Evaluated",
-      physicalCharacteristics: "Furry body with a striped abdomen",
-      behavior: "Highly social and organized in hives",
+      physicalCharacteristics: "Fuzzy body with distinctive stripes",
+      behavior: "Highly social and organized within hives",
       dietDetails: "Nectar and pollen",
-      reproduction: "Queens lay eggs continuously",
-      funFacts: ["Essential for pollination"],
+      reproduction: "Queens continuously lay eggs",
+      funFacts: ["Essential for plant pollination"],
       relatedAnimals: [],
       references: ["Entomology Journal"]
     },
@@ -683,21 +679,21 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Monotreme"],
-      image: "https://example.com/platypus.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Platypus.jpg",
       images: [
-        "https://example.com/platypus1.jpg",
-        "https://example.com/platypus2.jpg"
+        "https://upload.wikimedia.org/wikipedia/commons/0/0b/Platypus.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e8/Platypus_-_National_Photographic_Archive.jpg"
       ],
-      overviewText: "The Platypus is a unique egg-laying mammal known for its duck-bill and beaver-like tail...",
-      habitat: "Freshwater bodies",
+      overviewText: "The Platypus is a unique egg-laying mammal notable for its duck-bill and beaver-like tail...",
+      habitat: "Freshwater rivers and lakes",
       lifespan: "10-17 years",
       size: "Length: 40-60 cm",
       weight: "Up to 2.4 kg",
       distribution: "Eastern Australia",
       conservationStatus: "Near Threatened",
       physicalCharacteristics: "Duck-bill, webbed feet, and dense fur",
-      behavior: "Solitary and mostly nocturnal",
-      dietDetails: "Invertebrates and small aquatic animals",
+      behavior: "Mostly nocturnal and solitary",
+      dietDetails: "Small aquatic invertebrates",
       reproduction: "Egg-laying with an incubation period of about 10 days",
       funFacts: ["One of the few egg-laying mammals"],
       relatedAnimals: [],
