@@ -11,13 +11,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Search functionality
   const searchInput = document.querySelector(".search-bar input");
+  console.log("Search input element:", searchInput); // Debug: Check if the input is found
   if (searchInput) {
-    searchInput.addEventListener("input", debounce(searchAnimals, 300)); // Debounce for 300ms to prevent excessive API calls
+    searchInput.addEventListener("input", debounce(searchAnimals, 300)); // Debounce for 300ms
     searchInput.addEventListener("keypress", (e) => {
+      console.log("Keypress event:", e.key); // Debug: Log the key pressed
       if (e.key === "Enter") {
         searchAnimals(); // Trigger search on Enter key
       }
     });
+    console.log("Search event listeners attached"); // Debug: Confirm listeners are added
+  } else {
+    console.error("Search input not found in DOM"); // Debug: Log if input isn’t found
   }
 
   const categoryItems = document.querySelectorAll(".category-item");
@@ -357,6 +362,8 @@ async function searchAnimals() {
   const searchInput = document.querySelector(".search-bar input");
   const query = searchInput?.value.trim();
 
+  console.log("Searching for:", query); // Debug: Log the search query
+
   if (!query) {
     // If search query is empty, show all animals or reset to default
     if (window.location.pathname.includes("animal-info.html")) {
@@ -369,6 +376,7 @@ async function searchAnimals() {
 
   try {
     const response = await fetch(`/api/animalData?search=${encodeURIComponent(query)}`);
+    console.log("API response status:", response.status); // Debug: Log API response status
     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
     const animals = await response.json();
     console.log("Search results received:", animals);
