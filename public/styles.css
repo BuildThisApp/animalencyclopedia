@@ -34,17 +34,18 @@ header {
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: bold;
-  font-size: 24px;
-    text-decoration: none; /* Removes underline from the link */
-  color: #2c3e50;
+  text-decoration: none; /* Removes underline from the link */
+  color: inherit; /* Ensures the text color remains the same as the parent */
+  display: flex; /* Maintains the layout if needed */
+  align-items: center; /* Centers the SVG and text vertically */
 }
 
 .logo svg {
-  fill: #3498db;
+  margin-right: 8px; /* Optional: Maintain spacing between SVG and text */
+}
+
+.logo span {
+  /* Optional: Ensure the text styling matches your design */
 }
 
 .search-bar {
