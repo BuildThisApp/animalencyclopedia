@@ -235,26 +235,6 @@ async function fetchAnimalDetails() {
       mainImage.alt = animal.name;
     }
 
-    const thumbnails = document.querySelector(".thumbnail-gallery");
-    if (thumbnails) {
-      thumbnails.innerHTML = animal.images
-        .map((img, index) => `
-          <div class="thumbnail ${index === 0 ? "active" : ""}">
-            <img src="${img}" alt="${animal.name}">
-          </div>
-        `)
-        .join("");
-
-      document.querySelectorAll(".thumbnail").forEach((thumb) => {
-        thumb.addEventListener("click", () => {
-          console.log("Thumbnail clicked");
-          document.querySelectorAll(".thumbnail").forEach((t) => t.classList.remove("active"));
-          thumb.classList.add("active");
-          mainImage.src = thumb.querySelector("img").src;
-        });
-      });
-    }
-
     const factsGrid = document.querySelector(".facts-grid");
     if (factsGrid) factsGrid.innerHTML = `
       <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
