@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     // For index.html, always fetch animals and handle URL parameters
     handleInitialCategory();
-    fetchAnimals(); // This will be overridden by handleInitialCategory if parameters exist
   }
 
   const categoryItems = document.querySelectorAll(".category-item");
@@ -23,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryItems.forEach((i) => i.classList.remove("active"));
         item.classList.add("active");
         fetchAnimals(type, value, title);
+        updateBreadcrumbForCategory(type, value, title);
       }
     });
   });
@@ -68,9 +68,28 @@ function handleInitialCategory() {
     fetchAnimals(type, value, title);
     const activeItem = document.querySelector(`.category-item[data-type="${type}"][data-value="${value}"]`);
     if (activeItem) activeItem.classList.add("active");
-    return true; // Indicate we handled a category
+    updateBreadcrumbForCategory(type, value, title);
+  } else {
+    fetchAnimals(); // Default to all animals if no parameters
+    updateBreadcrumbForCategory("", "", "All Animals");
   }
-  return false; // No category handled
+}
+
+function updateBreadcrumbForCategory(type, value, title) {
+  const breadcrumb = document.querySelector(".breadcrumb");
+  if (breadcrumb) {
+    if (type && value) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>${title}</span>
+      `;
+    } else {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>All Animals</span>
+      `;
+    }
+  }
 }
 
 async function fetchAnimals(type = "", value = "", title = "All Animals") {
@@ -120,6 +139,13 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
     console.log("Animal grid updated");
   } catch (error) {
     console.error("Error fetching animals:", error);
+    const breadcrumb = document.querySelector(".breadcrumb");
+    if (breadcrumb) {
+      breadcrumb.innerHTML = `
+        <a href="index.html">Home</a> > 
+        <span>Error loading animals</span>
+      `;
+    }
     document.querySelector(".main-content").innerHTML = "<p>Failed to load animals. Please try again later.</p>";
   }
 }
