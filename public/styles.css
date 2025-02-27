@@ -1,7 +1,30 @@
+/* Global rule to enforce max width and responsiveness */
 img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* Updated rule for grid images (if used) */
+.animal-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Updated modal/main image styling */
+.main-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Updated thumbnail styling to maintain widescreen ratio */
+.thumbnail img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 * {
