@@ -36,8 +36,11 @@ header {
 .logo {
   text-decoration: none; /* Removes underline from the link */
   color: inherit; /* Ensures the text color remains the same as the parent */
-  display: flex; /* Maintains the layout if needed */
+  display: flex; /* Maintains the layout */
   align-items: center; /* Centers the SVG and text vertically */
+  font-size: 24px; /* Restore or adjust font size if different in your original design */
+  font-weight: bold; /* Restore or adjust font weight if different */
+  color: #000; /* Default color; adjust to match your original design */
 }
 
 .logo svg {
