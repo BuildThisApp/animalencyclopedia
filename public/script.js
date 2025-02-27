@@ -413,14 +413,11 @@ function displaySearchResults(animals, query) {
 
   console.log("Filtered animals:", filteredAnimals); // Debug: Log filtered results
 
-  // Update title and breadcrumb for search results
+  // Update title for search results
   categoryTitle.textContent = `Search Results for "${query}"`;
-  if (breadcrumb && !window.location.pathname.includes("animal-info.html")) {
-    breadcrumb.innerHTML = `
-      <a href="index.html">Home</a> > 
-      <span>Search Results for "${query}"</span>
-    `;
-  }
+
+  // Do not update breadcrumb for searches—keep it as the current category or "All Animals"
+  // Breadcrumb will only reflect categories or animals, not searches
 
   animalGrid.innerHTML = ""; // Clear the grid before adding new cards
 
