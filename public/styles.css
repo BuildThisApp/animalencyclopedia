@@ -309,32 +309,6 @@ header {
   display: block;
 }
 
-.thumbnail-gallery {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-}
-
-.thumbnail {
-  flex: 0 0 120px;
-  border-radius: 8px;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-
-.thumbnail:hover, .thumbnail.active {
-  opacity: 1;
-}
-
-.thumbnail img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .info-section {
   margin-bottom: 30px;
 }
