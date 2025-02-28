@@ -209,6 +209,7 @@ header {
   gap: 20px;
 }
 
+/* Animal card styling */
 .animal-card {
   background-color: white;
   border-radius: 10px;
@@ -216,6 +217,8 @@ header {
   box-shadow: 0 3px 15px rgba(0,0,0,0.07);
   transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
+  max-width: 240px; /* Match the card width in your screenshot */
+  margin: 0 auto; /* Center the card if needed */
 }
 
 .animal-card:hover {
@@ -223,58 +226,60 @@ header {
   box-shadow: 0 5px 20px rgba(0,0,0,0.1);
 }
 
+/* Animal image styling */
 .animal-img {
   width: 100%;
-  height: 160px;
+  height: 160px; /* Adjust height to match your screenshot */
   background-size: cover;
   background-position: center;
 }
 
+/* Animal info styling */
 .animal-info {
   padding: 15px;
+  background-color: white; /* Ensure background matches the card */
 }
 
+/* Animal name styling (e.g., "African Elephant" in purple) */
 .animal-name {
   font-weight: 600;
   font-size: 18px;
   margin-bottom: 5px;
+  color: #6a1b9a; /* Purple color to match your screenshot */
 }
 
+/* Scientific name styling (e.g., "Loxodonta africana" in gray) */
 .animal-scientific {
-  color: #7f8c8d;
+  color: #7f8c8d; /* Gray color to match your screenshot */
   font-style: italic;
   font-size: 12px;
   margin-bottom: 10px;
 }
 
-.animal-header {
-  margin-bottom: 20px; /* Space below the header to separate from the gallery */
-  background-color: #ffffff; /* Ensure no green background */
-  padding: 10px; /* Optional padding for clarity */
-}
-
+/* Animal tags styling (e.g., "Herbivore, Mammal, Large" in blue) */
 .animal-tags {
   display: flex;
   flex-wrap: wrap;
-  padding: 0px 10px 0px 0px; /* top, right, bottom, left /
-  background-color: #ffffff; / Ensure no green background */
+  gap: 5px; /* Add spacing between tags */
+  padding: 0; /* Remove padding to match the tight spacing in the screenshot */
+  background-color: transparent; /* No background to match the card’s white background */
 }
 
 .animal-tag {
   font-size: 11px;
-  margin-bottom: 10px;
-  padding: 10px 10px 10px 0px; /* top, right, bottom, left /
+  margin-bottom: 5px; /* Reduced margin for tighter spacing */
+  padding: 3px 8px; /* Balanced padding for consistency and to match the screenshot */
   border-radius: 12px;
-  background-color: #;
-  color: #3498db;
-  text-decoration: none; / Remove default underline from links /
-  display: inline-block; / Ensure padding and margins work as expected /
-  cursor: pointer; / Indicate clickable behavior */
+  background-color: #f0f7ff; /* Light blue background for tags */
+  color: #3498db; /* Blue color for tags to match your screenshot */
+  text-decoration: none; /* Remove default underline from links */
+  display: inline-block; /* Ensure padding and margins work as expected */
+  cursor: pointer; /* Indicate clickable behavior */
 }
 
 .animal-tag:hover {
-  text-decoration: underline; /* Optional: Add underline on hover for better UX /
-  background-color: #; / Optional: Slight highlight on hover */
+  text-decoration: underline; /* Optional: Add underline on hover for better UX */
+  background-color: #e3f2fd; /* Slight highlight on hover */
 }
 
 .theme-toggle {
