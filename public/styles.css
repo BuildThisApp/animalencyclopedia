@@ -14,6 +14,13 @@ img {
 }
 
 /* Updated modal/main image styling */
+.main-image {
+  margin-bottom: 15px; /* Increased space below the image */
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff; /* Explicit white background to block any underlying colors */
+}
+
 .main-image img {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -168,6 +175,8 @@ header {
   margin-left: 250px;
   flex-grow: 1;
   padding: 90px 30px 30px;
+  position: relative; /* Ensure it’s the base for z-index stacking */
+  z-index: 20; /* Keep it above sidebar and header if needed */
 }
 
 .content-header {
@@ -238,10 +247,19 @@ header {
   margin-bottom: 10px;
 }
 
+.animal-header {
+  margin-bottom: 20px; /* Space below the header to separate from the gallery */
+  background-color: #ffffff; /* Ensure no green background */
+  padding: 10px; /* Optional padding for clarity */
+}
+
 .animal-tags {
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
+  margin-top: 10px; /* Space above the tags */
+  padding: 10px; /* Internal padding for the container */
+  background-color: #ffffff; /* Ensure no green background */
 }
 
 .animal-tag {
@@ -319,18 +337,13 @@ header {
 
 .animal-gallery {
   margin-bottom: 30px;
+  position: relative; /* Ensure it’s contained */
+  z-index: 15; /* Keep it above conservation elements */
+  background-color: #ffffff; /* Prevent green bleed-through */
 }
 
-.main-image {
-  margin-bottom: 15px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.main-image img {
-  width: 100%;
-  height: auto;
-  display: block;
+.thumbnail-gallery {
+  /* Existing styles remain unchanged */
 }
 
 .info-section {
@@ -394,14 +407,27 @@ header {
   display: block;
 }
 
+.conservation-section {
+  margin-top: 30px; /* Space above the conservation section to separate it */
+  background-color: #ffffff; /* Ensure no green background */
+  padding: 15px; /* Optional padding for containment */
+  border-radius: 10px; /* Optional for visual consistency */
+}
+
 .conservation-meter {
   margin: 20px 0;
+  position: relative;
+  z-index: 5; /* Keep it below other elements if needed */
+  background-color: #ffffff; /* Prevent green bleed-through */
 }
 
 .status-levels {
   display: flex;
   width: 100%;
   margin-bottom: 10px;
+  position: relative;
+  z-index: 5; /* Ensure it doesn’t overlap unintentionally */
+  background-color: #ffffff; /* Prevent green bleed-through */
 }
 
 .status-level {
@@ -422,12 +448,10 @@ header {
 .status-level[data-status="ex"] { background-color: #2c3e50; }
 
 .current-status {
-  width: 0;
-  height: 0;
-  border-left: 15px solid transparent;
-  border-right: 15px solid transparent;
-  border-top: 15px solid #333;
-  margin-left: 0;
+  position: absolute;
+  z-index: 10; /* Ensure it stays within its container and doesn’t overlap */
+  left: 0;
+  top: -15px;
 }
 
 .fun-facts {
