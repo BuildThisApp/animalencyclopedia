@@ -257,7 +257,7 @@ header {
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
-  margin-top: 10px; /* Space above the tags */
+  padding: 10px 10px 10px 0px; /* top, right, bottom, left */
   padding: 10px; /* Internal padding for the container */
   background-color: #ffffff; /* Ensure no green background */
 }
