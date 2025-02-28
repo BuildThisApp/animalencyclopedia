@@ -223,10 +223,19 @@ async function fetchAnimalDetails() {
       .map((tag) => `<span class="animal-tag">${tag}</span>`)
       .join("");
 
+    // Updated conservation status handling
     const statusSpan = document.querySelector(".conservation-status .status");
     if (statusSpan) {
-      statusSpan.textContent = animal.conservationStatus;
-      statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
+      if (animal.conservationStatus) {
+        statusSpan.textContent = animal.conservationStatus;
+        statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
+      } else if (animal.iucnLink) {
+        statusSpan.textContent = "See IUCN Red List";
+        statusSpan.className = "status unknown";
+      } else {
+        statusSpan.textContent = "Unknown";
+        statusSpan.className = "status unknown";
+      }
     }
 
     const mainImage = document.querySelector(".main-image img");
@@ -254,8 +263,8 @@ async function fetchAnimalDetails() {
     const behavior = document.querySelector(".info-section:nth-child(6) .info-content");
     if (behavior) behavior.innerHTML = `<p>${animal.behavior}</p>`;
 
-    const habitat = document.querySelector(".habitat-section .info-content");
-    if (habitat) habitat.innerHTML = `<p>${animal.distribution}</p>`;
+    const habitatSection = document.querySelector(".habitat-section .info-content");
+    if (habitatSection) habitatSection.innerHTML = `<p>${animal.distribution}</p>`;
 
     const mapImage = document.querySelector(".map-container img");
     if (animal.mapImage && mapImage) {
@@ -263,29 +272,41 @@ async function fetchAnimalDetails() {
       mapImage.alt = `${animal.name} Distribution Map`;
     }
 
-    const diet = document.querySelector(".info-section:nth-child(8) .info-content");
-    if (diet) diet.innerHTML = `<p>${animal.dietDetails}</p>`;
+    const dietSection = document.querySelector(".info-section:nth-child(8) .info-content");
+    if (dietSection) dietSection.innerHTML = `<p>${animal.dietDetails}</p>`;
 
     const reproduction = document.querySelector(".info-section:nth-child(9) .info-content");
     if (reproduction) reproduction.innerHTML = `<p>${animal.reproduction}</p>`;
 
     const conservation = document.querySelector(".info-section:nth-child(10) .info-content");
-    if (conservation) conservation.innerHTML = `<p>${animal.conservationStatus}</p>`;
+    if (conservation) {
+      if (animal.conservationStatus) {
+        conservation.innerHTML = `<p>${animal.conservationStatus}</p>`;
+      } else if (animal.iucnLink) {
+        conservation.innerHTML = `<p><a href="${animal.iucnLink}" target="_blank">View conservation status on IUCN Red List</a></p>`;
+      } else {
+        conservation.innerHTML = `<p>Unknown</p>`;
+      }
+    }
 
     const statusMeter = document.querySelector(".current-status");
     if (statusMeter) {
-      const statusMap = {
-        "Least Concern": 0,
-        "Near Threatened": 1,
-        "Vulnerable": 2,
-        "Endangered": 3,
-        "Critically Endangered": 4,
-        "Extinct in Wild": 5,
-        "Extinct": 6
-      };
-      const statusIndex = statusMap[animal.conservationStatus] || 2;
-      const position = (statusIndex / 6) * 100;
-      statusMeter.style.marginLeft = `${position}%`;
+      if (animal.conservationStatus) {
+        const statusMap = {
+          "Least Concern": 0,
+          "Near Threatened": 1,
+          "Vulnerable": 2,
+          "Endangered": 3,
+          "Critically Endangered": 4,
+          "Extinct in Wild": 5,
+          "Extinct": 6
+        };
+        const statusIndex = statusMap[animal.conservationStatus] || 2;
+        const position = (statusIndex / 6) * 100;
+        statusMeter.style.marginLeft = `${position}%`;
+      } else {
+        statusMeter.style.marginLeft = `50%`;
+      }
     }
 
     const funFacts = document.querySelector(".fun-facts");
@@ -397,7 +418,6 @@ function displaySearchResults(animals, query) {
   categoryTitle.textContent = `Search Results for "${query}"`;
 
   // Do not update breadcrumb for searches—keep it as the current category or "All Animals"
-  // Breadcrumb will only reflect categories or animals, not searches
 
   animalGrid.innerHTML = ""; // Clear the grid before adding new cards
 
