@@ -11,18 +11,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Search functionality
   const searchInput = document.querySelector(".search-bar input");
-  console.log("Search input element:", searchInput); // Debug: Check if the input is found
+  console.log("Search input element:", searchInput);
   if (searchInput) {
-    searchInput.addEventListener("input", debounce(searchAnimals, 300)); // Debounce for 300ms
+    searchInput.addEventListener("input", debounce(searchAnimals, 300));
     searchInput.addEventListener("keypress", (e) => {
-      console.log("Keypress event:", e.key); // Debug: Log the key pressed
+      console.log("Keypress event:", e.key);
       if (e.key === "Enter") {
-        searchAnimals(); // Trigger search on Enter key
+        searchAnimals();
       }
     });
-    console.log("Search event listeners attached"); // Debug: Confirm listeners are added
+    console.log("Search event listeners attached");
   } else {
-    console.error("Search input not found in DOM"); // Debug: Log if input isn’t found
+    console.error("Search input not found in DOM");
   }
 
   const categoryItems = document.querySelectorAll(".category-item");
@@ -79,14 +79,13 @@ function handleInitialCategory() {
             "Mythical Animals";
   }
 
-  // If we have a category from URL parameters, fetch filtered animals
   if (type && value) {
     fetchAnimals(type, value, title);
     const activeItem = document.querySelector(`.category-item[data-type="${type}"][data-value="${value}"]`);
     if (activeItem) activeItem.classList.add("active");
     updateBreadcrumbForCategory(type, value, title);
   } else {
-    fetchAnimals(); // Default to all animals if no parameters
+    fetchAnimals();
     updateBreadcrumbForCategory("", "", "All Animals");
   }
 }
@@ -223,21 +222,6 @@ async function fetchAnimalDetails() {
       .map((tag) => `<span class="animal-tag">${tag}</span>`)
       .join("");
 
-    // Updated conservation status handling
-    const statusSpan = document.querySelector(".conservation-status .status");
-    if (statusSpan) {
-      if (animal.conservationStatus) {
-        statusSpan.textContent = animal.conservationStatus;
-        statusSpan.className = `status ${animal.conservationStatus.toLowerCase().replace(/\s+/g, "-")}`;
-      } else if (animal.iucnLink) {
-        statusSpan.textContent = "See IUCN Red List";
-        statusSpan.className = "status unknown";
-      } else {
-        statusSpan.textContent = "Unknown";
-        statusSpan.className = "status unknown";
-      }
-    }
-
     const mainImage = document.querySelector(".main-image img");
     if (mainImage) {
       mainImage.src = animal.image;
@@ -275,39 +259,9 @@ async function fetchAnimalDetails() {
     const dietSection = document.querySelector(".info-section:nth-child(8) .info-content");
     if (dietSection) dietSection.innerHTML = `<p>${animal.dietDetails}</p>`;
 
+    // Reproduction section now displays the reproduction field from the API
     const reproduction = document.querySelector(".info-section:nth-child(9) .info-content");
     if (reproduction) reproduction.innerHTML = `<p>${animal.reproduction}</p>`;
-
-    const conservation = document.querySelector(".info-section:nth-child(10) .info-content");
-    if (conservation) {
-      if (animal.conservationStatus) {
-        conservation.innerHTML = `<p>${animal.conservationStatus}</p>`;
-      } else if (animal.iucnLink) {
-        conservation.innerHTML = `<p><a href="${animal.iucnLink}" target="_blank">View conservation status on IUCN Red List</a></p>`;
-      } else {
-        conservation.innerHTML = `<p>Unknown</p>`;
-      }
-    }
-
-    const statusMeter = document.querySelector(".current-status");
-    if (statusMeter) {
-      if (animal.conservationStatus) {
-        const statusMap = {
-          "Least Concern": 0,
-          "Near Threatened": 1,
-          "Vulnerable": 2,
-          "Endangered": 3,
-          "Critically Endangered": 4,
-          "Extinct in Wild": 5,
-          "Extinct": 6
-        };
-        const statusIndex = statusMap[animal.conservationStatus] || 2;
-        const position = (statusIndex / 6) * 100;
-        statusMeter.style.marginLeft = `${position}%`;
-      } else {
-        statusMeter.style.marginLeft = `50%`;
-      }
-    }
 
     const funFacts = document.querySelector(".fun-facts");
     if (funFacts) funFacts.innerHTML = animal.funFacts
@@ -326,11 +280,12 @@ async function fetchAnimalDetails() {
       )
       .join("");
 
-    const references = document.querySelector(".references");
-    if (references) references.innerHTML = animal.references
-      .map((ref) => `<li>${ref}</li>`)
-      .join("");
-
+    // Conservation section is now updated with a static link.
+    const conservation = document.querySelector(".info-section.conservation-section .info-content");
+    if (conservation) {
+      conservation.innerHTML = `<a href="https://www.iucnredlist.org/" target="_blank">View conservation status on IUCN Red List</a>`;
+    }
+    
     console.log("DOM update complete");
 
   } catch (error) {
@@ -363,21 +318,20 @@ async function searchAnimals() {
   const searchInput = document.querySelector(".search-bar input");
   const query = searchInput?.value.trim().toLowerCase();
 
-  console.log("Searching for:", query); // Debug: Log the search query
+  console.log("Searching for:", query);
 
   if (!query) {
-    // If search query is empty, show all animals or reset to default
     if (window.location.pathname.includes("animal-info.html")) {
-      fetchAnimalDetails(); // Reload the current animal details
+      fetchAnimalDetails();
     } else {
-      handleInitialCategory(); // Reset to categories or all animals on index
+      handleInitialCategory();
     }
     return;
   }
 
   try {
     const response = await fetch(`/api/animalData?search=${encodeURIComponent(query)}`);
-    console.log("API response status:", response.status); // Debug: Log API response status
+    console.log("API response status:", response.status);
     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
     const animals = await response.json();
     console.log("Search results received:", animals);
@@ -392,34 +346,28 @@ async function searchAnimals() {
   }
 }
 
-// Helper function to display search results
 function displaySearchResults(animals, query) {
   const animalGrid = document.getElementById("animalGrid");
   const categoryTitle = document.getElementById("categoryTitle");
   const breadcrumb = document.querySelector(".breadcrumb");
 
-  console.log("Displaying search results for query:", query, "with animals:", animals); // Debug: Log the display step
+  console.log("Displaying search results for query:", query, "with animals:", animals);
 
   if (!animalGrid || !categoryTitle) {
     console.error("DOM elements (.animal-grid or #categoryTitle) not found");
     throw new Error("DOM elements not found");
   }
 
-  // Filter animals based on name, scientific name, and tags
   const filteredAnimals = animals.filter(animal => 
     animal.name.toLowerCase().includes(query) ||
     (animal.scientificName && animal.scientificName.toLowerCase().includes(query)) ||
     (animal.tags && animal.tags.some(tag => tag.toLowerCase().includes(query)))
   );
 
-  console.log("Filtered animals:", filteredAnimals); // Debug: Log filtered results
+  console.log("Filtered animals:", filteredAnimals);
 
-  // Update title for search results
   categoryTitle.textContent = `Search Results for "${query}"`;
-
-  // Do not update breadcrumb for searches—keep it as the current category or "All Animals"
-
-  animalGrid.innerHTML = ""; // Clear the grid before adding new cards
+  animalGrid.innerHTML = "";
 
   if (filteredAnimals.length === 0) {
     animalGrid.innerHTML = "<p>No animals found matching your search.</p>";
@@ -438,8 +386,8 @@ function displaySearchResults(animals, query) {
           <div class="animal-tags">
             ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
           </div>
-        </a>
-      </div>
+        </div>
+      </a>
     `;
     animalGrid.appendChild(animalCard);
   });
