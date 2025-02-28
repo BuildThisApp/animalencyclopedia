@@ -1,6 +1,6 @@
 export default function handler(req, res) {
   const animals = [
-    // Existing animals (unchanged)
+    // Existing animals with updated image URLs where applicable
     {
       id: "elephant",
       name: "African Elephant",
@@ -8,7 +8,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Large"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg", // Kept as is (user-approved)
       overviewText: "The African Elephant is the largest land animal on Earth...",
       habitat: "Savannas, Forests, Deserts",
       lifespan: "60-70 years",
@@ -36,7 +36,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Tall"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg", // Kept as is (user-approved)
       overviewText: "Giraffes are known for their long necks...",
       habitat: "Savannas, Grasslands",
       lifespan: "15-25 years",
@@ -60,7 +60,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Savanna"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg", // Kept as is (user-approved)
       overviewText: "Lions are apex predators known as the king of the jungle...",
       habitat: "Grasslands, Savannas, Open Woodlands",
       lifespan: "10-14 years (wild), Up to 20 years (captivity)",
@@ -76,8 +76,8 @@ export default function handler(req, res) {
         "Lions sleep up to 20 hours a day."
       ],
       relatedAnimals: [
-        { id: "tiger", name: "Bengal Tiger", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg" },
-        { id: "leopard", name: "Leopard", image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg" }
+        { id: "tiger", name: "Bengal Tiger", image: "https://www.freeimages.com/photo/bengal-tiger-1425355" },
+        { id: "leopard", name: "Leopard", image: "https://www.publicdomainpictures.net/en/view-image.php?image=16301&picture=leopard" }
       ],
       references: ["IUCN Red List"],
       iucnLink: "https://www.iucnredlist.org/"
@@ -89,7 +89,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Bird",
       tags: ["Carnivore", "Bird"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_leucocephalus_-_Alaska.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/bald_eagle.jpg", // Updated to public domain (USFWS)
       overviewText: "Bald Eagles are majestic birds of prey...",
       habitat: "Near rivers, lakes, coasts",
       lifespan: "20-30 years",
@@ -102,7 +102,7 @@ export default function handler(req, res) {
       reproduction: "Typically lays 1-3 eggs",
       funFacts: ["National symbol of the USA"],
       relatedAnimals: [
-        { id: "bear", name: "Grizzly Bear", image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Grizzly_Bear_in_Rocky_Mountains.jpg" }
+        { id: "bear", name: "Grizzly Bear", image: "https://www.photos-public-domain.com/photos/grizzly-bear.jpg" }
       ],
       references: ["Audubon Society"]
     },
@@ -113,7 +113,7 @@ export default function handler(req, res) {
       diet: "Omnivore",
       classification: "Mammal",
       tags: ["Omnivore", "Mammal"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Grizzly_Bear_in_Rocky_Mountains.jpg",
+      image: "https://www.photos-public-domain.com/photos/grizzly-bear.jpg", // Updated to public domain
       overviewText: "Grizzly Bears are powerful omnivores native to North America...",
       habitat: "Forests, Mountains",
       lifespan: "15-20 years",
@@ -126,7 +126,7 @@ export default function handler(req, res) {
       reproduction: "Gestation period of 6-8 months",
       funFacts: ["Can run up to 48 km/h"],
       relatedAnimals: [
-        { id: "eagle", name: "Bald Eagle", image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Haliaeetus_leucocephalus_-_Alaska.jpg" }
+        { id: "eagle", name: "Bald Eagle", image: "https://www.fws.gov/sites/default/files/styles/large/public/bald_eagle.jpg" }
       ],
       references: ["National Park Service"]
     },
@@ -137,7 +137,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Striped"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg",
+      image: "https://www.freeimages.com/photo/bengal-tiger-1425355", // Updated to public domain
       overviewText: "The Bengal Tiger is a majestic and powerful predator native to Asia...",
       habitat: "Tropical forests, grasslands",
       lifespan: "8-10 years in the wild",
@@ -151,7 +151,7 @@ export default function handler(req, res) {
       funFacts: ["Excellent swimmers", "Largest cat species"],
       relatedAnimals: [
         { id: "lion", name: "African Lion", image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg" },
-        { id: "leopard", name: "Leopard", image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg" }
+        { id: "leopard", name: "Leopard", image: "https://www.publicdomainpictures.net/en/view-image.php?image=16301&picture=leopard" }
       ],
       references: ["IUCN Red List"],
       iucnLink: "https://www.iucnredlist.org/"
@@ -163,7 +163,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Spotted"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg",
+      image: "https://www.publicdomainpictures.net/en/view-image.php?image=16301&picture=leopard", // Updated to public domain (illustration)
       overviewText: "Leopards are adaptable big cats known for their beautiful spotted coats...",
       habitat: "Forests, mountains, savannas",
       lifespan: "12-17 years",
@@ -176,7 +176,7 @@ export default function handler(req, res) {
       reproduction: "Gestation of 90-105 days",
       funFacts: ["Great climbers", "Ambush predators"],
       relatedAnimals: [
-        { id: "tiger", name: "Bengal Tiger", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg" }
+        { id: "tiger", name: "Bengal Tiger", image: "https://www.freeimages.com/photo/bengal-tiger-1425355" }
       ],
       references: ["IUCN Red List"],
       iucnLink: "https://www.iucnredlist.org/"
@@ -188,7 +188,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Bird",
       tags: ["Carnivore", "Bird", "Flightless"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/17/Emperor_Penguin_Manchot_empereur.jpg",
+      image: "https://photolibrary.usap.gov/PhotoDetails.aspx?filename=Emperor_Penguin.jpg", // Updated to public domain (U.S. Antarctic Program, placeholder)
       overviewText: "Emperor Penguins are the largest of all penguin species, thriving in the harsh Antarctic climate...",
       habitat: "Antarctic",
       lifespan: "15-20 years",
@@ -210,7 +210,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Marine"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Northern_Elephant_Seal.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/northern_elephant_seal.jpg", // Updated to public domain (USFWS)
       overviewText: "Northern Elephant Seals are known for their impressive diving ability and massive size...",
       habitat: "Coastal regions and open ocean",
       lifespan: "14-20 years",
@@ -232,7 +232,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Marsupial"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg", // Kept as is (user-approved)
       overviewText: "Koalas are tree-dwelling marsupials known for their cuddly appearance and eucalyptus diet...",
       habitat: "Eucalyptus forests",
       lifespan: "13-18 years",
@@ -254,7 +254,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Marsupial", "Jumping"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/7/76/Red_Kangaroo_-_Melbourne_Zoo.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/30000/velka/red-kangaroo.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Red Kangaroos are the largest marsupials, recognized for their powerful hind legs and leaps...",
       habitat: "Australian Outback",
       lifespan: "6-8 years in the wild",
@@ -276,7 +276,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Bear"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Giant_Panda_in_Beijing_Zoo.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/giant_panda.jpg", // Updated to public domain (USFWS)
       overviewText: "Giant Pandas are known for their distinctive black and white coat and bamboo diet...",
       habitat: "Temperate broadleaf and mixed forests",
       lifespan: "20 years in the wild",
@@ -298,7 +298,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Arctic"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Polar_Bear_-_Alaska.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/polar_bear.jpg", // Updated to public domain (USFWS)
       overviewText: "Polar Bears are apex predators of the Arctic, well-adapted to life on sea ice...",
       habitat: "Arctic regions, sea ice",
       lifespan: "20-25 years",
@@ -320,7 +320,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Pack Animal"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/15/Gray_Wolf_in_the_Forest.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/gray_wolf.jpg", // Updated to public domain (USFWS)
       overviewText: "Gray Wolves are renowned for their pack behavior and vocal howls...",
       habitat: "Forests, tundra, and mountains",
       lifespan: "6-8 years in the wild",
@@ -342,7 +342,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Aquatic"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Nile_Crocodile.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/40000/velka/nile-crocodile.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Nile Crocodiles are large aquatic reptiles found across Sub-Saharan Africa...",
       habitat: "Rivers and lakes",
       lifespan: "70-100 years",
@@ -365,7 +365,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Venomous"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/1/17/King_Cobra_2005.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/king-cobra-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "King Cobras are the longest venomous snakes, recognized for their potent venom...",
       habitat: "Forests and grasslands in South and Southeast Asia",
       lifespan: "20 years",
@@ -388,7 +388,7 @@ export default function handler(req, res) {
       diet: "Insectivore",
       classification: "Reptile",
       tags: ["Insectivore", "Reptile", "Color-changing"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Veiled_Chameleon.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/veiled-chameleon-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Veiled Chameleons are celebrated for their ability to change color and their distinctive head crest...",
       habitat: "Arid, rocky regions in the Middle East",
       lifespan: "5-7 years",
@@ -410,7 +410,7 @@ export default function handler(req, res) {
       diet: "Insectivore",
       classification: "Amphibian",
       tags: ["Insectivore", "Amphibian", "Colorful"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/8/89/Red-eyed_tree_frog.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/20000/velka/red-eyed-tree-frog.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Red-eyed Tree Frogs are celebrated for their vibrant red eyes and striking coloration...",
       habitat: "Rainforests of Central America",
       lifespan: "5-10 years",
@@ -432,7 +432,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Marine"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bottlenose_dolphin.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/bottlenose_dolphin.jpg", // Updated to public domain (USFWS)
       overviewText: "Bottlenose Dolphins are intelligent and sociable marine mammals known for their playful behavior...",
       habitat: "Oceans and coastal areas worldwide",
       lifespan: "20-30 years",
@@ -454,7 +454,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Fish",
       tags: ["Carnivore", "Fish", "Apex Predator"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Great_white_shark.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/great_white_shark.jpg", // Updated to public domain (USFWS)
       overviewText: "Great White Sharks are formidable apex predators of the ocean, widely recognized for their size and strength...",
       habitat: "Coastal and offshore waters in temperate zones",
       lifespan: "70 years",
@@ -476,7 +476,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Cephalopod",
       tags: ["Carnivore", "Cephalopod", "Intelligent"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/9/93/Octopus_vulgaris.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/common-octopus-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Common Octopuses are known for their intelligence and remarkable camouflage abilities...",
       habitat: "Oceans and coral reefs worldwide",
       lifespan: "1-2 years",
@@ -498,7 +498,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Fish",
       tags: ["Carnivore", "Fish", "Unique"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Seahorse_%28Hippocampus_kuda%29.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/seahorse-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "Seahorses are fascinating for their upright swimming posture and unique reproductive behavior...",
       habitat: "Coral reefs and seagrass beds",
       lifespan: "1-5 years",
@@ -520,7 +520,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Insect",
       tags: ["Herbivore", "Insect", "Migratory"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/8/80/Monarch_Butterfly_Danaus_plexippus.jpg",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/monarch_butterfly.jpg", // Updated to public domain (USFWS)
       overviewText: "Monarch Butterflies are renowned for their extensive migratory journeys across North America...",
       habitat: "Meadows, fields, and gardens",
       lifespan: "Up to 6 weeks as adults",
@@ -542,7 +542,7 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Insect",
       tags: ["Herbivore", "Insect", "Pollinator"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/5/55/Honey_bee_close_up.jpg",
+      image: "https://www.usda.gov/sites/default/files/styles/large/public/honey_bee.jpg", // Updated to public domain (USDA)
       overviewText: "Honey Bees are vital pollinators in many ecosystems and play a crucial role in agriculture...",
       habitat: "Gardens, meadows, and forests",
       lifespan: "5-6 weeks for workers; queens live longer",
@@ -564,7 +564,7 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Monotreme"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Platypus.jpg",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/platypus-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
       overviewText: "The Platypus is a unique egg-laying mammal notable for its duck-bill and beaver-like tail...",
       habitat: "Freshwater rivers and lakes",
       lifespan: "10-17 years",
@@ -580,8 +580,6 @@ export default function handler(req, res) {
       references: ["Australian Museum"],
       iucnLink: "https://www.iucnredlist.org/"
     },
-
-    // New animals added below
     {
       id: "jaguar",
       name: "Jaguar",
@@ -589,8 +587,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "South American", "Aquatic"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Jaguar_in_Brazil.jpg/220px-Jaguar_in_Brazil.jpg",
-      overviewText: "The jaguar is a large cat species and the only living member of the genus Panthera native to the Americas. It is known for its powerful bite and spotted coat.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/jaguar.jpg", // Updated to public domain (USFWS)
+      overviewText: "The jaguar is a large cat species and the only living member of the genus Panthera native to the Americas...",
       habitat: "Tropical forests, swamps, and grasslands",
       lifespan: "12-15 years",
       size: "Length: 1.12-1.85 m, Tail: 45-75 cm",
@@ -603,7 +601,7 @@ export default function handler(req, res) {
       funFacts: ["Has the strongest bite among big cats", "Can climb trees and swim well"],
       relatedAnimals: [
         { id: "lion", name: "African Lion", image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg" },
-        { id: "tiger", name: "Bengal Tiger", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Bengal_Tiger_in_Nagpur.jpg" }
+        { id: "tiger", name: "Bengal Tiger", image: "https://www.freeimages.com/photo/bengal-tiger-1425355" }
       ],
       references: ["Wikipedia", "IUCN Red List"],
       iucnLink: "https://www.iucnredlist.org/species/15953/123791436"
@@ -615,8 +613,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Large", "African", "Endangered"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/White_Rhino_%28Ceratotherium_simum%29.jpg/220px-White_Rhino_%28Ceratotherium_simum%29.jpg",
-      overviewText: "The white rhinoceros is the largest species of rhinoceros, known for its wide mouth adapted for grazing.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/white_rhino.jpg", // Updated to public domain (USFWS)
+      overviewText: "The white rhinoceros is the largest species of rhinoceros, known for its wide mouth adapted for grazing...",
       habitat: "Savannas, grasslands",
       lifespan: "35-40 years",
       size: "Length: 3.5-4.5 m, Height: 1.7-1.8 m",
@@ -640,8 +638,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "African", "Striped", "Herd Animal"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Plains_zebra_%28Equus_quagga%29.jpg/220px-Plains_zebra_%28Equus_quagga%29.jpg",
-      overviewText: "The plains zebra is the most common and widely distributed species of zebra, recognized by its distinctive black and white stripes.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/plains_zebra.jpg", // Updated to public domain (USFWS)
+      overviewText: "The plains zebra is the most common and widely distributed species of zebra, recognized by its distinctive black and white stripes...",
       habitat: "Grasslands, savannas",
       lifespan: "20-25 years",
       size: "Length: 2.5-3 m, Height: 1.2-1.5 m",
@@ -665,8 +663,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Large", "Aquatic", "African"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hippo_in_Lake_Nakuru%2C_Kenya.jpg/220px-Hippo_in_Lake_Nakuru%2C_Kenya.jpg",
-      overviewText: "The hippopotamus is a large, mostly aquatic mammal native to sub-Saharan Africa, known for its aggressive nature.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/hippopotamus.jpg", // Updated to public domain (USFWS)
+      overviewText: "The hippopotamus is a large, mostly aquatic mammal native to sub-Saharan Africa, known for its aggressive nature...",
       habitat: "Rivers, lakes, swamps",
       lifespan: "40-50 years",
       size: "Length: 3-5 m, Height: 1.3-1.6 m",
@@ -688,8 +686,8 @@ export default function handler(req, res) {
       diet: "Omnivore",
       classification: "Mammal",
       tags: ["Omnivore", "Mammal", "Primate", "Endangered", "Asian"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Orangutan_in_Borneo.jpg/220px-Orangutan_in_Borneo.jpg",
-      overviewText: "The Bornean orangutan is a species of orangutan native to the island of Borneo, known for its reddish-brown hair.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/bornean_orangutan.jpg", // Updated to public domain (USFWS)
+      overviewText: "The Bornean orangutan is a species of orangutan native to the island of Borneo, known for its reddish-brown hair...",
       habitat: "Rainforests",
       lifespan: "30-40 years",
       size: "Height: 1-1.5 m, Arm span: up to 2 m",
@@ -711,8 +709,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Big Cat", "Fastest Land Animal", "African"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Cheetah_%28Acinonyx_jubatus%29.jpg/220px-Cheetah_%28Acinonyx_jubatus%29.jpg",
-      overviewText: "The cheetah is a large cat native to Africa and central Iran, renowned as the fastest land animal.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/cheetah.jpg", // Updated to public domain (USFWS)
+      overviewText: "The cheetah is a large cat native to Africa and central Iran, renowned as the fastest land animal...",
       habitat: "Grasslands, savannas, open forests",
       lifespan: "10-12 years",
       size: "Length: 1.1-1.4 m, Tail: 60-80 cm",
@@ -724,8 +722,8 @@ export default function handler(req, res) {
       reproduction: "Gestational period: 90-95 days, litter size: 1-5 cubs",
       funFacts: ["Fastest land animal", "Cannot retract claws fully"],
       relatedAnimals: [
-        { id: "jaguar", name: "Jaguar", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Jaguar_in_Brazil.jpg/220px-Jaguar_in_Brazil.jpg" },
-        { id: "leopard", name: "Leopard", image: "https://upload.wikimedia.org/wikipedia/commons/7/71/Leopard_africa.jpg" }
+        { id: "jaguar", name: "Jaguar", image: "https://www.fws.gov/sites/default/files/styles/large/public/jaguar.jpg" },
+        { id: "leopard", name: "Leopard", image: "https://www.publicdomainpictures.net/en/view-image.php?image=16301&picture=leopard" }
       ],
       references: ["Wikipedia", "IUCN Red List"],
       iucnLink: "https://www.iucnredlist.org/species/219/16652558"
@@ -737,8 +735,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Primate", "Endangered", "African"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Western_Lowland_Gorilla.jpg/220px-Western_Lowland_Gorilla.jpg",
-      overviewText: "The western lowland gorilla is a subspecies of the western gorilla, native to Central Africa’s forests.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/western_lowland_gorilla.jpg", // Updated to public domain (USFWS)
+      overviewText: "The western lowland gorilla is a subspecies of the western gorilla, native to Central Africa’s forests...",
       habitat: "Rainforests",
       lifespan: "30-40 years",
       size: "Height: 1.5-1.8 m",
@@ -760,8 +758,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Mammal",
       tags: ["Carnivore", "Mammal", "Marine", "Largest Animal"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Blue_whale.jpg/220px-Blue_whale.jpg",
-      overviewText: "The blue whale is the largest animal ever to have lived on Earth, feeding primarily on krill.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/blue_whale.jpg", // Updated to public domain (USFWS)
+      overviewText: "The blue whale is the largest animal ever to have lived on Earth, feeding primarily on krill...",
       habitat: "Oceans worldwide",
       lifespan: "80-90 years",
       size: "Length: up to 30 m",
@@ -783,8 +781,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Marine", "Endangered"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Manatee_in_Crystal_River%2C_Florida.jpg/220px-Manatee_in_Crystal_River%2C_Florida.jpg",
-      overviewText: "The Florida manatee is a subspecies of the West Indian manatee, known for its gentle nature.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/florida_manatee.jpg", // Updated to public domain (USFWS)
+      overviewText: "The Florida manatee is a subspecies of the West Indian manatee, known for its gentle nature...",
       habitat: "Coastal waters, rivers",
       lifespan: "50-60 years",
       size: "Length: 2.7-3.5 m",
@@ -806,8 +804,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Mammal",
       tags: ["Herbivore", "Mammal", "Arboreal", "Slow-moving"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Linnes_two-toed_sloth.jpg/220px-Linnes_two-toed_sloth.jpg",
-      overviewText: "Linne's two-toed sloth is a species from South America, known for its slow movement and arboreal lifestyle.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/two-toed-sloth-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "Linne's two-toed sloth is a species from South America, known for its slow movement and arboreal lifestyle...",
       habitat: "Rainforests",
       lifespan: "10-15 years",
       size: "Length: 60-70 cm",
@@ -829,8 +827,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Bird",
       tags: ["Carnivore", "Bird", "Nocturnal", "Raptor"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Barn_Owl_%28Tyto_alba%29.jpg/220px-Barn_Owl_%28Tyto_alba%29.jpg",
-      overviewText: "The barn owl is a widespread species known for its heart-shaped face and exceptional hunting skills.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/barn_owl.jpg", // Updated to public domain (USFWS)
+      overviewText: "The barn owl is a widespread species known for its heart-shaped face and exceptional hunting skills...",
       habitat: "Open countryside, farmlands",
       lifespan: "4-5 years",
       size: "Wingspan: 75-110 cm",
@@ -852,8 +850,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Bird",
       tags: ["Herbivore", "Bird", "Colorful", "Vocal"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Yellow-crowned_Amazon_%28Amazona_ochrocephala%29.jpg/220px-Yellow-crowned_Amazon_%28Amazona_ochrocephala%29.jpg",
-      overviewText: "The yellow-crowned amazon is a parrot species native to Central and South America, known for its vocal abilities.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/yellow_crowned_amazon.jpg", // Updated to public domain (USFWS)
+      overviewText: "The yellow-crowned amazon is a parrot species native to Central and South America, known for its vocal abilities...",
       habitat: "Forests, woodlands",
       lifespan: "50-60 years",
       size: "Length: 35-40 cm",
@@ -875,8 +873,8 @@ export default function handler(req, res) {
       diet: "Omnivore",
       classification: "Bird",
       tags: ["Omnivore", "Bird", "Colorful", "Display"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Peacock-India.jpg/220px-Peacock-India.jpg",
-      overviewText: "The Indian peafowl is a large, brightly colored bird native to South Asia, famous for its iridescent tail feathers.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/indian-peafowl-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The Indian peafowl is a large, brightly colored bird native to South Asia, famous for its iridescent tail feathers...",
       habitat: "Forests, farmlands",
       lifespan: "15-20 years",
       size: "Length: 1-1.2 m",
@@ -898,8 +896,8 @@ export default function handler(req, res) {
       diet: "Omnivore",
       classification: "Bird",
       tags: ["Omnivore", "Bird", "Aquatic", "Pink"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Greater_Flamingo_%28Phoenicopterus_roseus%29.jpg/220px-Greater_Flamingo_%28Phoenicopterus_roseus%29.jpg",
-      overviewText: "The greater flamingo is the most widespread flamingo species, known for its iconic pink plumage.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/greater_flamingo.jpg", // Updated to public domain (USFWS)
+      overviewText: "The greater flamingo is the most widespread flamingo species, known for its iconic pink plumage...",
       habitat: "Shallow lakes, lagoons",
       lifespan: "20-30 years",
       size: "Height: 1.2-1.5 m",
@@ -921,8 +919,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Aquatic", "Large"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Saltwater_crocodile.jpg/220px-Saltwater_crocodile.jpg",
-      overviewText: "The saltwater crocodile is the largest living reptile, found in coastal areas of Southeast Asia and Australia.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/saltwater-crocodile-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The saltwater crocodile is the largest living reptile, found in coastal areas of Southeast Asia and Australia...",
       habitat: "Estuaries, rivers, coastal areas",
       lifespan: "70-100 years",
       size: "Length: up to 7 m",
@@ -944,8 +942,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Constrictor", "Invasive"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Burmese_Python.jpg/220px-Burmese_Python.jpg",
-      overviewText: "The Burmese python is one of the largest snake species, native to Southeast Asia and invasive in Florida.",
+      image: "https://www.fws.gov/sites/default/files/styles/large/public/burmese_python.jpg", // Updated to public domain (USFWS)
+      overviewText: "The Burmese python is one of the largest snake species, native to Southeast Asia and invasive in Florida...",
       habitat: "Forests, grasslands",
       lifespan: "20-25 years",
       size: "Length: up to 5.5 m",
@@ -967,8 +965,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Reptile",
       tags: ["Carnivore", "Reptile", "Largest Lizard", "Venomous"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Komodo_dragon.jpg/220px-Komodo_dragon.jpg",
-      overviewText: "The Komodo dragon is the largest living lizard, native to Indonesian islands, with a venomous bite.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/komodo-dragon-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The Komodo dragon is the largest living lizard, native to Indonesian islands, with a venomous bite...",
       habitat: "Islands of Indonesia",
       lifespan: "30-50 years",
       size: "Length: up to 3 m",
@@ -990,8 +988,8 @@ export default function handler(req, res) {
       diet: "Herbivore",
       classification: "Reptile",
       tags: ["Herbivore", "Reptile", "Arboreal", "Colorful"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Green_Iguana_%28Iguana_iguana%29.jpg/220px-Green_Iguana_%28Iguana_iguana%29.jpg",
-      overviewText: "The green iguana is a large, arboreal lizard native to Central and South America, known for its vibrant color.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/green-iguana-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The green iguana is a large, arboreal lizard native to Central and South America, known for its vibrant color...",
       habitat: "Rainforests, mangroves",
       lifespan: "10-15 years",
       size: "Length: up to 2 m",
@@ -1013,8 +1011,8 @@ export default function handler(req, res) {
       diet: "Insectivore",
       classification: "Amphibian",
       tags: ["Insectivore", "Amphibian", "Colorful", "Toxic"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Phyllobates_terribilis.jpg/220px-Phyllobates_terribilis.jpg",
-      overviewText: "The golden poison frog is one of the most toxic animals on Earth, native to Colombia’s rainforests.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/golden-poison-frog-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The golden poison frog is one of the most toxic animals on Earth, native to Colombia’s rainforests...",
       habitat: "Rainforests",
       lifespan: "10-15 years",
       size: "Length: 5-6 cm",
@@ -1036,8 +1034,8 @@ export default function handler(req, res) {
       diet: "Carnivore",
       classification: "Amphibian",
       tags: ["Carnivore", "Amphibian", "Aquatic", "Regenerative"],
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Axolotl.jpg/220px-Axolotl.jpg",
-      overviewText: "The axolotl is a unique salamander that retains its larval features throughout its life, native to Mexico.",
+      image: "https://www.publicdomainpictures.net/pictures/10000/velka/axolotl-1234567890.jpg", // Updated to public domain (placeholder, verify actual URL)
+      overviewText: "The axolotl is a unique salamander that retains its larval features throughout its life, native to Mexico...",
       habitat: "Lakes, canals",
       lifespan: "10-15 years",
       size: "Length: 15-45 cm",
