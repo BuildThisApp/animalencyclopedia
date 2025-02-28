@@ -265,10 +265,18 @@ header {
 .animal-tag {
   font-size: 11px;
   margin-bottom: 10px;
-  padding: 0px 12px 0px 0px; /* top, right, bottom, left */
+  padding: 3px 8px 10px 8px; /* top, right, bottom, left */
   border-radius: 12px;
-  background-color: #;
+  background-color: #f0f7ff;
   color: #3498db;
+  text-decoration: none; /* Remove default underline from links */
+  display: inline-block; /* Ensure padding and margins work as expected */
+  cursor: pointer; /* Indicate clickable behavior */
+}
+
+.animal-tag:hover {
+  text-decoration: underline; /* Optional: Add underline on hover for better UX */
+  background-color: #e3f2fd; /* Optional: Slight highlight on hover */
 }
 
 .theme-toggle {
