@@ -295,23 +295,37 @@ async function fetchAnimalDetails() {
         .join("");
     }
 
-    // Update Related Animals
+    // Update Related Animals with clickable links
     const related = document.querySelector(".related-animals");
     if (related) {
       related.innerHTML = animal.relatedAnimals
         .map((rel) => `
-          <div class="related-animal-card">
-            <img src="${rel.image}" alt="${rel.name}">
+          <div class="related-animal-card" data-id="${rel.id}">
+            <img src="${rel.image}" alt="${rel.name}" loading="lazy" style="width: 100px; height: 100px; object-fit: cover;">
             <div class="related-name">${rel.name}</div>
           </div>
         `)
         .join("");
+
+      // Add click event listeners to related animals
+      const relatedCards = related.querySelectorAll(".related-animal-card");
+      relatedCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const relatedId = card.getAttribute("data-id");
+          console.log(`Navigating to related animal with ID: ${relatedId}`);
+          window.location.href = `/animal-info.html?id=${relatedId}`;
+        });
+      });
     }
 
-    // Conservation section remains static as defined in HTML
+    // Conservation section
     const conservation = document.querySelector("#conservation .info-content");
     if (conservation) {
-      conservation.innerHTML = `<a href="https://www.iucnredlist.org/" target="_blank">View conservation status on IUCN Red List</a>`;
+      if (animal.iucnLink) {
+        conservation.innerHTML = `<a href="${animal.iucnLink}" target="_blank">View conservation status on IUCN Red List</a>`;
+      } else {
+        conservation.innerHTML = `<a href="https://www.iucnredlist.org/" target="_blank">View conservation status on IUCN Red List</a>`;
+      }
     }
     
     console.log("DOM update complete");
