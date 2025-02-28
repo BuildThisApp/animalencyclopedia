@@ -258,8 +258,8 @@ header {
   flex-wrap: wrap;
   padding: 0px 10px 0px 0px; /* top, right, bottom, left /
   background-color: #ffffff; / Ensure no green background */
-  
 }
+
 .animal-tag {
   font-size: 11px;
   margin-bottom: 10px;
@@ -270,8 +270,8 @@ header {
   text-decoration: none; / Remove default underline from links /
   display: inline-block; / Ensure padding and margins work as expected /
   cursor: pointer; / Indicate clickable behavior */
-  
 }
+
 .animal-tag:hover {
   text-decoration: underline; /* Optional: Add underline on hover for better UX /
   background-color: #; / Optional: Slight highlight on hover */
