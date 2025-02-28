@@ -256,26 +256,25 @@ header {
 .animal-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px; /* Add spacing between tags */
-  padding: 10px; /* Uniform padding for the container */
-  background-color: #ffffff; /* Ensure no green background */
+  padding: 0px 10px 0px 0px; /* top, right, bottom, left /
+  background-color: #ffffff; / Ensure no green background */
+  
 }
-
 .animal-tag {
   font-size: 11px;
   margin-bottom: 10px;
-  padding: 3px 8px; /* Balanced padding for consistency with original design */
+  padding: 10px 10px 10px 0px; /* top, right, bottom, left /
   border-radius: 12px;
-  background-color: #f0f7ff; /* Light blue background, matching your original design */
+  background-color: #;
   color: #3498db;
-  text-decoration: none; /* Remove default underline from links */
-  display: inline-block; /* Ensure padding and margins work as expected */
-  cursor: pointer; /* Indicate clickable behavior */
+  text-decoration: none; / Remove default underline from links /
+  display: inline-block; / Ensure padding and margins work as expected /
+  cursor: pointer; / Indicate clickable behavior */
+  
 }
-
 .animal-tag:hover {
-  text-decoration: underline; /* Optional: Add underline on hover for better UX */
-  background-color: #e3f2fd; /* Slight highlight on hover, matching your design */
+  text-decoration: underline; /* Optional: Add underline on hover for better UX /
+  background-color: #; / Optional: Slight highlight on hover */
 }
 
 .theme-toggle {
