@@ -144,7 +144,7 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
             <div class="animal-name">${animal.name}</div>
             <div class="animal-scientific">${animal.scientificName}</div>
             <div class="animal-tags">
-              ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
+              ${animal.tags.map((tag) => `<a href="#" class="animal-tag" data-type="${getTagType(tag)}" data-value="${tag}">${tag}</a>`).join("")}
             </div>
           </div>
         </a>
@@ -152,6 +152,17 @@ async function fetchAnimals(type = "", value = "", title = "All Animals") {
       animalGrid.appendChild(animalCard);
     });
     console.log("Animal grid updated");
+
+    // Add click event listeners to animal tags in the grid
+    const tagLinks = animalGrid.querySelectorAll(".animal-tag");
+    tagLinks.forEach((tagLink) => {
+      tagLink.addEventListener("click", (e) => {
+        e.preventDefault(); // Prevent default anchor behavior
+        const type = tagLink.getAttribute("data-type");
+        const value = tagLink.getAttribute("data-value");
+        window.location.href = `index.html?${type}=${encodeURIComponent(value)}`;
+      });
+    });
   } catch (error) {
     console.error("Error fetching animals:", error);
     const breadcrumb = document.querySelector(".breadcrumb");
@@ -215,8 +226,19 @@ async function fetchAnimalDetails() {
     document.getElementById("animal-name").textContent = animal.name;
     document.getElementById("scientific-name").textContent = animal.scientificName;
     document.getElementById("animal-tags").innerHTML = animal.tags
-      .map((tag) => `<span class="animal-tag">${tag}</span>`)
+      .map((tag) => `<a href="#" class="animal-tag" data-type="${getTagType(tag)}" data-value="${tag}">${tag}</a>`)
       .join("");
+
+    // Add click event listeners to animal tags in the detail page
+    const tagLinks = document.querySelectorAll("#animal-tags .animal-tag");
+    tagLinks.forEach((tagLink) => {
+      tagLink.addEventListener("click", (e) => {
+        e.preventDefault(); // Prevent default anchor behavior
+        const type = tagLink.getAttribute("data-type");
+        const value = tagLink.getAttribute("data-value");
+        window.location.href = `index.html?${type}=${encodeURIComponent(value)}`;
+      });
+    });
 
     // Update main image
     const mainImage = document.getElementById("main-image");
@@ -306,6 +328,14 @@ async function fetchAnimalDetails() {
   }
 }
 
+// Helper function to determine the type of tag
+function getTagType(tag) {
+  if (["Herbivore", "Carnivore", "Omnivore"].includes(tag)) return "diet";
+  if (["Mammal", "Bird", "Reptile", "Amphibian", "Fish", "Insect"].includes(tag)) return "classification";
+  if (["Endangered", "Extinct", "Mythical", "Large"].includes(tag)) return "special";
+  return "special"; // Default to special for unknown tags
+}
+
 // Debounce function to limit API calls during typing
 function debounce(func, wait) {
   let timeout;
@@ -390,7 +420,7 @@ function displaySearchResults(animals, query) {
           <div class="animal-name">${animal.name}</div>
           <div class="animal-scientific">${animal.scientificName}</div>
           <div class="animal-tags">
-            ${animal.tags.map((tag) => `<span class="animal-tag">${tag}</span>`).join("")}
+            ${animal.tags.map((tag) => `<a href="#" class="animal-tag" data-type="${getTagType(tag)}" data-value="${tag}">${tag}</a>`).join("")}
           </div>
         </div>
       </a>
@@ -398,4 +428,15 @@ function displaySearchResults(animals, query) {
     animalGrid.appendChild(animalCard);
   });
   console.log("Search results updated with", filteredAnimals.length, "cards");
+
+  // Add click event listeners to animal tags in search results
+  const tagLinks = animalGrid.querySelectorAll(".animal-tag");
+  tagLinks.forEach((tagLink) => {
+    tagLink.addEventListener("click", (e) => {
+      e.preventDefault(); // Prevent default anchor behavior
+      const type = tagLink.getAttribute("data-type");
+      const value = tagLink.getAttribute("data-value");
+      window.location.href = `index.html?${type}=${encodeURIComponent(value)}`;
+    });
+  });
 }
