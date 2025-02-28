@@ -211,77 +211,83 @@ async function fetchAnimalDetails() {
       `;
     }
 
-    const headerH1 = document.querySelector(".animal-header h1");
-    if (headerH1) headerH1.textContent = animal.name;
-
-    const scientificName = document.querySelector(".scientific-name");
-    if (scientificName) scientificName.textContent = animal.scientificName;
-
-    const tags = document.querySelector(".animal-tags");
-    if (tags) tags.innerHTML = animal.tags
+    // Update header using explicit IDs
+    document.getElementById("animal-name").textContent = animal.name;
+    document.getElementById("scientific-name").textContent = animal.scientificName;
+    document.getElementById("animal-tags").innerHTML = animal.tags
       .map((tag) => `<span class="animal-tag">${tag}</span>`)
       .join("");
 
-    const mainImage = document.querySelector(".main-image img");
+    // Update main image
+    const mainImage = document.getElementById("main-image");
     if (mainImage) {
       mainImage.src = animal.image;
       mainImage.alt = animal.name;
     }
 
+    // Update facts grid
     const factsGrid = document.querySelector(".facts-grid");
-    if (factsGrid) factsGrid.innerHTML = `
-      <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
-      <div class="fact-item"><div class="fact-icon">🍽️</div><div class="fact-label">Diet</div><div class="fact-value">${animal.diet}</div></div>
-      <div class="fact-item"><div class="fact-icon">⏱️</div><div class="fact-label">Lifespan</div><div class="fact-value">${animal.lifespan}</div></div>
-      <div class="fact-item"><div class="fact-icon">📏</div><div class="fact-label">Size</div><div class="fact-value">${animal.size}</div></div>
-      <div class="fact-item"><div class="fact-icon">⚖️</div><div class="fact-label">Weight</div><div class="fact-value">${animal.weight}</div></div>
-      <div class="fact-item"><div class="fact-icon">🌐</div><div class="fact-label">Distribution</div><div class="fact-value">${animal.distribution}</div></div>
-    `;
-
-    const overview = document.querySelector(".info-section:nth-child(4) .info-content");
-    if (overview) overview.innerHTML = `<p>${animal.overviewText}</p>`;
-
-    const physical = document.querySelector(".info-section:nth-child(5) .info-content");
-    if (physical) physical.innerHTML = `<p>${animal.physicalCharacteristics}</p>`;
-
-    const behavior = document.querySelector(".info-section:nth-child(6) .info-content");
-    if (behavior) behavior.innerHTML = `<p>${animal.behavior}</p>`;
-
-    const habitatSection = document.querySelector(".habitat-section .info-content");
-    if (habitatSection) habitatSection.innerHTML = `<p>${animal.distribution}</p>`;
-
-    const mapImage = document.querySelector(".map-container img");
-    if (animal.mapImage && mapImage) {
-      mapImage.src = animal.mapImage;
-      mapImage.alt = `${animal.name} Distribution Map`;
+    if (factsGrid) {
+      factsGrid.innerHTML = `
+        <div class="fact-item"><div class="fact-icon">🌍</div><div class="fact-label">Habitat</div><div class="fact-value">${animal.habitat}</div></div>
+        <div class="fact-item"><div class="fact-icon">🍽️</div><div class="fact-label">Diet</div><div class="fact-value">${animal.diet}</div></div>
+        <div class="fact-item"><div class="fact-icon">⏱️</div><div class="fact-label">Lifespan</div><div class="fact-value">${animal.lifespan}</div></div>
+        <div class="fact-item"><div class="fact-icon">📏</div><div class="fact-label">Size</div><div class="fact-value">${animal.size}</div></div>
+        <div class="fact-item"><div class="fact-icon">⚖️</div><div class="fact-label">Weight</div><div class="fact-value">${animal.weight}</div></div>
+        <div class="fact-item"><div class="fact-icon">🌐</div><div class="fact-label">Distribution</div><div class="fact-value">${animal.distribution}</div></div>
+      `;
     }
 
-    const dietSection = document.querySelector(".info-section:nth-child(8) .info-content");
+    // Update each section using explicit IDs
+    const overview = document.querySelector("#overview .info-content");
+    if (overview) overview.innerHTML = `<p>${animal.overviewText}</p>`;
+
+    const physical = document.querySelector("#physical .info-content");
+    if (physical) physical.innerHTML = `<p>${animal.physicalCharacteristics}</p>`;
+
+    const behavior = document.querySelector("#behavior .info-content");
+    if (behavior) behavior.innerHTML = `<p>${animal.behavior}</p>`;
+
+    const habitatSection = document.querySelector("#habitat .info-content");
+    if (habitatSection) habitatSection.innerHTML = `<p>${animal.distribution}</p>`;
+
+    if (animal.mapImage) {
+      const mapImage = document.getElementById("map-image");
+      if (mapImage) {
+        mapImage.src = animal.mapImage;
+        mapImage.alt = `${animal.name} Distribution Map`;
+      }
+    }
+
+    const dietSection = document.querySelector("#diet .info-content");
     if (dietSection) dietSection.innerHTML = `<p>${animal.dietDetails}</p>`;
 
-    // Reproduction section now displays the reproduction field from the API
-    const reproduction = document.querySelector(".info-section:nth-child(9) .info-content");
+    const reproduction = document.querySelector("#reproduction .info-content");
     if (reproduction) reproduction.innerHTML = `<p>${animal.reproduction}</p>`;
 
+    // Update Fun Facts
     const funFacts = document.querySelector(".fun-facts");
-    if (funFacts) funFacts.innerHTML = animal.funFacts
-      .map((fact) => `<li>${fact}</li>`)
-      .join("");
+    if (funFacts) {
+      funFacts.innerHTML = animal.funFacts
+        .map((fact) => `<li>${fact}</li>`)
+        .join("");
+    }
 
+    // Update Related Animals
     const related = document.querySelector(".related-animals");
-    if (related) related.innerHTML = animal.relatedAnimals
-      .map(
-        (rel) => `
+    if (related) {
+      related.innerHTML = animal.relatedAnimals
+        .map((rel) => `
           <div class="related-animal-card">
             <img src="${rel.image}" alt="${rel.name}">
             <div class="related-name">${rel.name}</div>
           </div>
-        `
-      )
-      .join("");
+        `)
+        .join("");
+    }
 
-    // Conservation section is now updated with a static link.
-    const conservation = document.querySelector(".info-section.conservation-section .info-content");
+    // Conservation section remains static as defined in HTML
+    const conservation = document.querySelector("#conservation .info-content");
     if (conservation) {
       conservation.innerHTML = `<a href="https://www.iucnredlist.org/" target="_blank">View conservation status on IUCN Red List</a>`;
     }
