@@ -247,8 +247,7 @@ header {
 .animal-tag {
   font-size: 11px;
   margin-bottom: 10px;
-  padding-bottom: 10px;
-  padding: 3px 8px;
+  padding: 3px 8px 10px 8px; /* top, right, bottom, left */
   border-radius: 12px;
   background-color: #f0f7ff;
   color: #3498db;
