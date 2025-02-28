@@ -319,7 +319,7 @@ header {
   margin-bottom: 10px;
 }
 
-.scientific-name {
+#scientific-name {
   font-style: italic;
   color: #7f8c8d;
   font-size: 16px;
@@ -361,7 +361,7 @@ header {
   margin-bottom: 30px;
 }
 
-.info-section h2 {
+.info-section h3 {
   font-size: 22px;
   color: #2c3e50;
   margin-bottom: 15px;
@@ -476,22 +476,26 @@ header {
 
 .related-animals {
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap; /* Allow wrapping for multiple related animals */
+  gap: 20px; /* Increased gap for better spacing */
   overflow-x: auto;
   padding-bottom: 10px;
+  margin-bottom: 30px; /* Add space below to separate from other sections */
 }
 
 .related-animal-card {
-  flex: 0 0 150px;
+  flex: 0 0 150px; /* Fixed width for consistency */
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 3px 15px rgba(0,0,0,0.07);
   cursor: pointer;
-  transition: transform 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s; /* Smooth hover effects */
+  background-color: white; /* Match animal card background */
 }
 
 .related-animal-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-5px); /* Lift effect on hover, like animal-card */
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1); /* Stronger shadow on hover */
 }
 
 .related-animal-card img {
@@ -505,6 +509,8 @@ header {
   padding: 10px;
   text-align: center;
   font-weight: 600;
+  font-size: 14px; /* Slightly smaller for compactness */
+  color: #6a1b9a; /* Purple to match animal-name in animal-card */
 }
 
 .references {
@@ -594,11 +600,27 @@ header {
   .facts-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .related-animal-card {
+    flex: 0 0 120px; /* Slightly smaller on mobile */
+  }
+
+  .related-animal-card img {
+    height: 80px; /* Adjust height for smaller screens */
+  }
 }
 
 @media (max-width: 480px) {
   .facts-grid {
     grid-template-columns: 1fr;
+  }
+
+  .related-animal-card {
+    flex: 0 0 100px; /* Even smaller for very small screens */
+  }
+
+  .related-animal-card img {
+    height: 70px;
   }
 }
 
@@ -611,10 +633,31 @@ body.dark-theme {
 body.dark-theme header,
 body.dark-theme .sidebar,
 body.dark-theme .animal-card,
-body.dark-theme .fact-item {
+body.dark-theme .fact-item,
+body.dark-theme .related-animal-card,
+body.dark-theme .main-image,
+body.dark-theme .conservation-section {
   background-color: #444;
 }
 
-body.dark-theme .info-section h2 {
+body.dark-theme .info-section h3 {
   color: #f8f9fa;
+}
+
+body.dark-theme .animal-name,
+body.dark-theme .related-name {
+  color: #d8b4fe; /* Lighter purple for dark theme */
+}
+
+body.dark-theme .animal-scientific {
+  color: #b0bec5; /* Lighter gray for dark theme */
+}
+
+body.dark-theme .animal-tag {
+  background-color: #5e81ac; /* Darker blue for tags */
+  color: #eceff4; /* Light text color */
+}
+
+body.dark-theme .animal-tag:hover {
+  background-color: #81a1c1; /* Lighter blue on hover */
 }
