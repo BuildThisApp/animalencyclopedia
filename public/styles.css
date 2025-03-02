@@ -124,6 +124,17 @@ header {
   color: white;
 }
 
+/* Hamburger menu styling */
+.hamburger-menu {
+  display: none; /* Hidden by default on larger screens */
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #2c3e50;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
 .sidebar {
   width: 250px;
   background-color: white;
@@ -132,6 +143,32 @@ header {
   position: fixed;
   height: 100vh;
   overflow-y: auto;
+  transition: transform 0.3s ease; /* Smooth slide effect */
+}
+
+.mobile-menu {
+  display: none; /* Hidden by default, shown in mobile view */
+  margin-bottom: 20px;
+}
+
+.mobile-menu button {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu .login-btn {
+  background-color: white;
+  color: #3498db;
+  border: 1px solid #3498db;
+}
+
+.mobile-menu .signup-btn {
+  background-color: #3498db;
+  color: white;
 }
 
 .sidebar h3 {
@@ -174,9 +211,9 @@ header {
 .main-content {
   margin-left: 250px;
   flex-grow: 1;
-  padding: 90px 30px 30px;
-  position: relative; /* Ensure it’s the base for z-index stacking */
-  z-index: 20; /* Keep it above sidebar and header if needed */
+  padding: 90px 30px 30px; /* Increased top padding to account for header height */
+  position: relative;
+  z-index: 20;
 }
 
 .content-header {
@@ -543,29 +580,6 @@ header {
   text-decoration: underline;
 }
 
-/* Hamburger menu */
-.hamburger-menu {
-  display: none; /* Hidden by default on larger screens */
-  font-size: 24px;
-  background: none;
-  border: none;
-  color: #2c3e50;
-  cursor: pointer;
-  padding: 5px 10px;
-}
-
-/* Sidebar adjustments */
-.sidebar {
-  width: 250px;
-  background-color: white;
-  padding: 80px 15px 20px;
-  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
-  position: fixed;
-  height: 100vh;
-  overflow-y: auto;
-  transition: transform 0.3s ease; /* Smooth slide effect */
-}
-
 /* Mobile view */
 @media (max-width: 768px) {
   .hamburger-menu {
@@ -586,7 +600,7 @@ header {
 
   .main-content {
     margin-left: 0; /* Full width when sidebar is hidden */
-    padding: 80px 15px 15px;
+    padding: 80px 15px 15px; /* Adjust top padding for header */
   }
 
   header {
@@ -603,11 +617,11 @@ header {
   }
 
   .user-actions {
-    order: 2; /* Keep buttons next to logo */
+    display: none; /* Hide login/signup buttons in header on mobile */
   }
 
-  .hamburger-menu {
-    order: 4; /* Position hamburger last in flex */
+  .mobile-menu {
+    display: block; /* Show login/signup in sidebar on mobile */
   }
 
   .facts-grid {
