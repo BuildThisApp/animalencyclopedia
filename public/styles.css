@@ -73,17 +73,31 @@ header {
   text-decoration: none; /* Removes underline from the link */
   display: flex; /* Maintains the layout */
   align-items: center; /* Centers the SVG and text vertically */
-  font-size: 24px; /* Restore or adjust font size if different in your original design */
-  font-weight: bold; /* Restore or adjust font weight if different */
-  color: #2c3e50; /* Default color; adjust to match your original design */
+  font-size: 24px;
+  font-weight: bold;
+  color: #2c3e50;
 }
 
-.logo svg {
-  margin-right: 8px; /* Optional: Maintain spacing between SVG and text */
+.logo-icon {
+  margin-right: 8px; /* Spacing between icon and text */
 }
 
-.logo span {
-  /* Optional: Ensure the text styling matches your design */
+.logo-text {
+  transition: opacity 0.3s ease, font-size 0.3s ease; /* Smooth transition for mobile view */
+}
+
+/* Sidebar header for mobile view */
+.sidebar-header {
+  display: none; /* Hidden by default on desktop */
+  padding: 10px 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+  border-bottom: 1px solid #ddd;
+}
+
+.mobile-only {
+  display: none; /* Hidden by default, shown in mobile view */
 }
 
 .search-bar {
@@ -665,6 +679,24 @@ header {
   .animal-grid.single-card {
     grid-template-columns: 1fr; /* One column for single card on mobile */
   }
+
+  /* Logo adjustments for mobile */
+  .logo-text {
+    opacity: 0;
+    font-size: 0; /* Hide and minimize text in mobile view */
+  }
+
+  .logo-icon {
+    margin-right: 0; /* Remove spacing when text is hidden */
+  }
+
+  .sidebar-header {
+    display: block; /* Show logo text at top of sidebar in mobile */
+  }
+
+  .mobile-only {
+    display: block; /* Show mobile-only elements */
+  }
 }
 
 @media (max-width: 480px) {
@@ -683,6 +715,22 @@ header {
   /* Fallback to one card per row on very small screens */
   .animal-grid.multi-card {
     grid-template-columns: 1fr; /* One card per row on very small screens */
+  }
+}
+
+/* Desktop view (above 768px) */
+@media (min-width: 769px) {
+  .logo-text {
+    opacity: 1;
+    font-size: 24px; /* Restore full size and visibility on desktop */
+  }
+
+  .sidebar-header {
+    display: none; /* Hide sidebar header on desktop */
+  }
+
+  .mobile-only {
+    display: none; /* Hide mobile-only elements on desktop */
   }
 }
 
