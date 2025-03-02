@@ -59,13 +59,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hamburger menu functionality for mobile sidebar
+  // Hamburger and close menu functionality for mobile sidebar
   const hamburgerMenu = document.querySelector(".hamburger-menu");
   const sidebar = document.querySelector(".sidebar");
+  const closeBtn = document.querySelector(".close-btn");
+
   if (hamburgerMenu && sidebar) {
     hamburgerMenu.addEventListener("click", () => {
       sidebar.classList.toggle("active");
       console.log("Hamburger menu clicked, sidebar toggled");
+    });
+  }
+
+  if (closeBtn && sidebar) {
+    closeBtn.addEventListener("click", () => {
+      sidebar.classList.remove("active");
+      console.log("Close button clicked, sidebar closed");
     });
   }
 }, { once: true });
