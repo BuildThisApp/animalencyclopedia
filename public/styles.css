@@ -262,14 +262,14 @@ header {
 .animal-grid {
   display: grid;
   gap: 20px;
-  padding: 0 10px; /* Small padding on sides to avoid touching edges */
-  margin: 0 auto;
-  max-width: 1200px; /* Optional: Limit width for larger screens */
+  padding: 0 10px; /* Reduced padding on sides to minimize empty space */
+  margin: 0; /* Remove auto margins to use full width */
+  max-width: none; /* Remove max-width to allow full width */
 }
 
-/* Default: Two cards per row */
+/* Default: More than two cards per row, auto-fill based on screen width */
 .animal-grid.multi-card {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Allows 3+ cards per row if space permits */
 }
 
 /* Single card: Full width */
