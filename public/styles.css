@@ -700,7 +700,7 @@ header {
 
   /* Further reduce logo text size on very small screens */
   .logo-text {
-    font-size: 15px; /* Even smaller for very narrow screens */
+    font-size: 16px; /* Even smaller for very narrow screens */
   }
 }
 
