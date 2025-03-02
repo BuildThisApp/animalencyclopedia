@@ -80,17 +80,20 @@ header {
 
 .logo-icon {
   margin-right: 8px; /* Spacing between icon and text */
+  width: 28px; /* Match the HTML width */
+  height: 28px; /* Match the HTML height */
+  object-fit: contain; /* Ensure the image fits within the dimensions without distortion */
 }
 
 .logo-text {
-  transition: opacity 0.3s ease, font-size 0.3s ease; /* Smooth transition for mobile view */
+  transition: font-size 0.3s ease; /* Smooth transition for mobile view font size change */
 }
 
 /* Sidebar header for mobile view */
 .sidebar-header {
   display: none; /* Hidden by default on desktop */
   padding: 10px 15px;
-  font-size: 18px;
+  font-size: 16px; /* Reduced size for mobile sidebar header */
   font-weight: bold;
   color: #2c3e50;
   border-bottom: 1px solid #ddd;
@@ -219,7 +222,7 @@ header {
   border-radius: 8px;
   margin-bottom: 5px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s;
 }
 
 .category-item:hover {
@@ -682,16 +685,16 @@ header {
 
   /* Logo adjustments for mobile */
   .logo-text {
-    opacity: 0;
-    font-size: 0; /* Hide and minimize text in mobile view */
+    font-size: 16px; /* Reduced size for mobile view to accommodate space */
   }
 
   .logo-icon {
-    margin-right: 0; /* Remove spacing when text is hidden */
+    margin-right: 5px; /* Reduced spacing in mobile view */
   }
 
   .sidebar-header {
     display: block; /* Show logo text at top of sidebar in mobile */
+    font-size: 16px; /* Match header logo text size in mobile */
   }
 
   .mobile-only {
@@ -716,12 +719,20 @@ header {
   .animal-grid.multi-card {
     grid-template-columns: 1fr; /* One card per row on very small screens */
   }
+
+  /* Further reduce logo text size on very small screens */
+  .logo-text {
+    font-size: 14px; /* Even smaller for very narrow screens */
+  }
+
+  .sidebar-header {
+    font-size: 14px; /* Match header logo text size on very small screens */
+  }
 }
 
 /* Desktop view (above 768px) */
 @media (min-width: 769px) {
   .logo-text {
-    opacity: 1;
     font-size: 24px; /* Restore full size and visibility on desktop */
   }
 
