@@ -89,8 +89,6 @@ header {
   transition: font-size 0.3s ease; /* Smooth transition for mobile view font size change */
 }
 
-/* Removed .sidebar-header and .mobile-only styles */
-
 /* Search bar styling */
 .search-bar {
   flex-grow: 1;
