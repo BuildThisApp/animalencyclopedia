@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Search input not found in DOM");
   }
 
+  // Category item click handlers
   const categoryItems = document.querySelectorAll(".category-item");
   categoryItems.forEach((item) => {
     item.addEventListener("click", () => {
@@ -50,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Theme toggle functionality
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -57,79 +59,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Hamburger menu functionality for mobile sidebar
   const hamburgerMenu = document.querySelector(".hamburger-menu");
   const sidebar = document.querySelector(".sidebar");
   if (hamburgerMenu && sidebar) {
     hamburgerMenu.addEventListener("click", () => {
       sidebar.classList.toggle("active");
-    });
-  }
-}, { once: true });
-
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("DOMContentLoaded fired for:", window.location.pathname);
-
-  // Check which page we're on and initialize accordingly
-  if (window.location.pathname.includes("animal-info.html")) {
-    fetchAnimalDetails();
-  } else {
-    // For index.html, always fetch animals and handle URL parameters
-    handleInitialCategory();
-    // Check for search query in URL on index.html
-    const urlParams = new URLSearchParams(window.location.search);
-    const searchQuery = urlParams.get("search");
-    if (searchQuery) {
-      document.querySelector(".search-bar input").value = searchQuery;
-      searchAnimals();
-    }
-  }
-
-  // Search functionality
-  const searchInput = document.querySelector(".search-bar input");
-  console.log("Search input element:", searchInput);
-  if (searchInput) {
-    searchInput.addEventListener("input", debounce(searchAnimals, 300));
-    searchInput.addEventListener("keypress", (e) => {
-      console.log("Keypress event:", e.key);
-      if (e.key === "Enter") {
-        searchAnimals();
-      }
-    });
-    console.log("Search event listeners attached");
-  } else {
-    console.error("Search input not found in DOM");
-  }
-
-  const categoryItems = document.querySelectorAll(".category-item");
-  categoryItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      const type = item.getAttribute("data-type");
-      const value = item.getAttribute("data-value");
-      const title = item.querySelector("span").textContent;
-      
-      if (window.location.pathname.includes("animal-info.html")) {
-        window.location.href = `index.html?${type}=${encodeURIComponent(value)}`;
-      } else {
-        categoryItems.forEach((i) => i.classList.remove("active"));
-        item.classList.add("active");
-        fetchAnimals(type, value, title);
-        updateBreadcrumbForCategory(type, value, title);
-      }
-    });
-  });
-
-  const themeToggle = document.querySelector(".theme-toggle");
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-theme");
-    });
-  }
-
-  const hamburgerMenu = document.querySelector(".hamburger-menu");
-  const sidebar = document.querySelector(".sidebar");
-  if (hamburgerMenu && sidebar) {
-    hamburgerMenu.addEventListener("click", () => {
-      sidebar.classList.toggle("active");
+      console.log("Hamburger menu clicked, sidebar toggled");
     });
   }
 }, { once: true });
