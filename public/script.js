@@ -7,6 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     // For index.html, always fetch animals and handle URL parameters
     handleInitialCategory();
+    // Check for search query in URL on index.html
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get("search");
+    if (searchQuery) {
+      document.querySelector(".search-bar input").value = searchQuery;
+      searchAnimals();
+    }
   }
 
   // Search functionality
@@ -370,12 +377,17 @@ async function searchAnimals() {
 
   console.log("Searching for:", query);
 
-  if (!query) {
-    if (window.location.pathname.includes("animal-info.html")) {
-      fetchAnimalDetails();
-    } else {
-      handleInitialCategory();
+  // If on animal-info.html, redirect to index.html with search query
+  if (window.location.pathname.includes("animal-info.html")) {
+    if (query) {
+      window.location.href = `index.html?search=${encodeURIComponent(query)}`;
     }
+    return;
+  }
+
+  // If no query, reset to initial state on index.html
+  if (!query) {
+    handleInitialCategory();
     return;
   }
 
@@ -403,9 +415,10 @@ function displaySearchResults(animals, query) {
 
   console.log("Displaying search results for query:", query, "with animals:", animals);
 
+  // This function should only run on index.html, so these elements should exist
   if (!animalGrid || !categoryTitle) {
     console.error("DOM elements (.animal-grid or #categoryTitle) not found");
-    throw new Error("DOM elements not found");
+    return; // Exit if elements are not found (shouldn't happen on index.html)
   }
 
   const filteredAnimals = animals.filter(animal => 
@@ -418,6 +431,14 @@ function displaySearchResults(animals, query) {
 
   categoryTitle.textContent = `Search Results for "${query}"`;
   animalGrid.innerHTML = "";
+
+  // Update breadcrumb for search
+  if (breadcrumb) {
+    breadcrumb.innerHTML = `
+      <a href="index.html">Home</a> > 
+      <span>Search: ${query}</span>
+    `;
+  }
 
   if (filteredAnimals.length === 0) {
     animalGrid.innerHTML = "<p>No animals found matching your search.</p>";
