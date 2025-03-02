@@ -89,20 +89,9 @@ header {
   transition: font-size 0.3s ease; /* Smooth transition for mobile view font size change */
 }
 
-/* Sidebar header for mobile view */
-.sidebar-header {
-  display: none; /* Hidden by default on desktop */
-  padding: 10px 15px;
-  font-size: 16px; /* Reduced size for mobile sidebar header */
-  font-weight: bold;
-  color: #2c3e50;
-  border-bottom: 1px solid #ddd;
-}
+/* Removed .sidebar-header and .mobile-only styles */
 
-.mobile-only {
-  display: none; /* Hidden by default, shown in mobile view */
-}
-
+/* Search bar styling */
 .search-bar {
   flex-grow: 1;
   max-width: 500px;
@@ -691,15 +680,6 @@ header {
   .logo-icon {
     margin-right: 5px; /* Reduced spacing in mobile view */
   }
-
-  .sidebar-header {
-    display: block; /* Show logo text at top of sidebar in mobile */
-    font-size: 16px; /* Match header logo text size in mobile */
-  }
-
-  .mobile-only {
-    display: block; /* Show mobile-only elements */
-  }
 }
 
 @media (max-width: 480px) {
@@ -724,10 +704,6 @@ header {
   .logo-text {
     font-size: 14px; /* Even smaller for very narrow screens */
   }
-
-  .sidebar-header {
-    font-size: 14px; /* Match header logo text size on very small screens */
-  }
 }
 
 /* Desktop view (above 768px) */
@@ -736,12 +712,8 @@ header {
     font-size: 24px; /* Restore full size and visibility on desktop */
   }
 
-  .sidebar-header {
-    display: none; /* Hide sidebar header on desktop */
-  }
-
-  .mobile-only {
-    display: none; /* Hide mobile-only elements on desktop */
+  .logo-icon {
+    margin-right: 8px; /* Restore full spacing on desktop */
   }
 }
 
