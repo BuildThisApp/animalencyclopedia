@@ -144,6 +144,7 @@ header {
   height: 100vh;
   overflow-y: auto;
   transition: transform 0.3s ease; /* Smooth slide effect */
+  z-index: 1001; /* Ensure it’s above other elements */
 }
 
 .mobile-menu {
