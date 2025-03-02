@@ -135,6 +135,7 @@ header {
   padding: 5px 10px;
 }
 
+/* Sidebar and close button styling */
 .sidebar {
   width: 250px;
   background-color: white;
@@ -144,7 +145,8 @@ header {
   height: 100vh;
   overflow-y: auto;
   transition: transform 0.3s ease; /* Smooth slide effect */
-  z-index: 1001; /* Ensure it’s above other elements */
+  z-index: 900; /* Lower z-index than header (1000) to stay below on desktop */
+  left: 0; /* Position on the left by default */
 }
 
 .mobile-menu {
@@ -170,6 +172,21 @@ header {
 .mobile-menu .signup-btn {
   background-color: #3498db;
   color: white;
+}
+
+/* Close button styling for mobile view */
+.close-btn {
+  display: none; /* Hidden by default on desktop */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #2c3e50;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 2001; /* Ensure it’s above sidebar content */
 }
 
 .sidebar h3 {
@@ -588,15 +605,18 @@ header {
   }
 
   .sidebar {
-    left: auto; /* Remove left positioning */
-    right: 0; /* Move to right */
-    transform: translateX(100%); /* Hide off-screen to the right */
-    z-index: 2000; /* Above main content */
+    left: -250px; /* Start off-screen to the left */
+    transform: translateX(0); /* No initial transform */
+    z-index: 2000; /* Above main content and header in mobile */
   }
 
   .sidebar.active {
-    transform: translateX(0); /* Slide in when active */
-    box-shadow: -2px 0 10px rgba(0,0,0,0.05); /* Shadow on left */
+    transform: translateX(250px); /* Slide in from the left */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05); /* Shadow on right */
+  }
+
+  .close-btn {
+    display: block; /* Show close button in mobile view */
   }
 
   .main-content {
