@@ -657,9 +657,9 @@ header {
     height: 80px; /* Adjust height for smaller screens */
   }
 
-  /* Adjust animal grid for mobile */
+  /* Adjust animal grid for mobile (two cards per row) */
   .animal-grid.multi-card {
-    grid-template-columns: 1fr; /* One column on mobile */
+    grid-template-columns: repeat(2, 1fr); /* Two cards per row on mobile */
   }
 
   .animal-grid.single-card {
@@ -678,6 +678,11 @@ header {
 
   .related-animal-card img {
     height: 70px;
+  }
+
+  /* Fallback to one card per row on very small screens */
+  .animal-grid.multi-card {
+    grid-template-columns: 1fr; /* One card per row on very small screens */
   }
 }
 
