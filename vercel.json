@@ -1,20 +1,9 @@
 {
   "rewrites": [
-    {
-      "source": "/api/animalData",
-      "destination": "/api/animalData.js"
-    },
-    {
-      "source": "/animal-info.html",
-      "destination": "/public/animal-info.html"
-    },
-    {
-      "source": "/index.html",
-      "destination": "/public/index.html"
-    },
-    {
-      "source": "/:path*",
-      "destination": "/public/:path*"
-    }
+    { "source": "/api/animalData", "destination": "/api/animalData.js" },
+    { "source": "/api/zoos", "destination": "/api/zoos.js" },
+    { "source": "/animal-info.html", "destination": "/public/animal-info.html" },
+    { "source": "/index.html", "destination": "/public/index.html" },
+    { "source": "/:path*", "destination": "/public/:path*" }
   ]
 }
